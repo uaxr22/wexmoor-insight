@@ -114,7 +114,7 @@ MEASURES = [
     ("fact_ed_attendance", "ED Attendances", "COUNTROWS ( fact_ed_attendance )", "#,0", "ED", "Count of valid ED attendances by arrival date."),
     ("fact_ed_attendance", "ED Within 4 Hours", "CALCULATE ( [ED Attendances], fact_ed_attendance[within_4hr_flag] = 1 )", "#,0", "ED", "Attendances with total time in department <= 240 minutes."),
     ("fact_ed_attendance", "ED % Within 4 Hours", "DIVIDE ( [ED Within 4 Hours], [ED Attendances] )", "0.0%", "ED", "4-hour performance: within 4 hours / all attendances."),
-    ("fact_ed_attendance", "ED 4hr Local Target", "0.78", "0.0%", "ED", "Local trust target for 4-hour performance (configurable)."),
+    ("fact_ed_attendance", "ED 4hr Local Target", "IF ( NOT ISBLANK ( [ED Attendances] ), 0.78 )", "0.0%", "ED", "Local trust target for 4-hour performance (configurable). DEF-009 fix: blank where there is no activity."),
     ("fact_ed_attendance", "ED 4hr Variance to Target",
      "VAR _perf = [ED % Within 4 Hours]\nRETURN IF ( NOT ISBLANK ( _perf ), _perf - [ED 4hr Local Target] )", "+0.0%;-0.0%;0.0%", "ED", "Percentage-point variance from local target."),
     ("fact_ed_attendance", "ED 12 Hour Waits",

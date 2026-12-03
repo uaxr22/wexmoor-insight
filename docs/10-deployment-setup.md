@@ -38,3 +38,26 @@ The CD workflow (`.github/workflows/cd.yml`) runs after every green CI build on 
 
 ## 5. Row-level security members
 In each workspace, open the semantic model → **Security**. Add Entra ID users or groups to **Site Manager** and **Trust-wide**. Keep `sec_user_site` (the `ref_user_access` source) in step with real UPNs.
+
+## 6. Live deployment: Microsoft Fabric trial (03/12/2026)
+This route needs no service principal or GitHub tenant setting. It is how the current live version was deployed.
+
+| Item | Value |
+|---|---|
+| Workspace | Wexmoor Insight (Fabric Trial capacity), id `6c0b6bd3-c3d5-42be-861c-534601f2d8c6` |
+| Lakehouse | `wexmoor_lh` (schemas enabled), tables `dbo.*` loaded from `powerbi/data` |
+| Semantic model | WexmoorInsight, import from the lakehouse SQL analytics endpoint through cloud connection `wexmoor_lh_sql` (OAuth 2.0) |
+| Report | WexmoorInsight, 5 pages |
+| Deploy notebook | `Deploy_Wexmoor_From_GitHub`, which runs `fabric/deploy_from_github.py` from this repo |
+
+**Redeploy after a change:** merge to `main`, open the notebook and run cell 1. It reloads the lakehouse, updates the model and report, refreshes, and runs DAX-001 in Fabric.
+
+**Result of the first run:**
+- Lakehouse: 10/10 tables loaded and reconciled.
+- Model and report: created.
+- Refresh: Completed, once the cloud connection was mapped.
+- DAX-001: passed on all 11 KPIs, matching the oracle exactly.
+
+Screenshots of the live dashboards are in `docs/evidence/`.
+
+To use Fabric's own Git sync instead, a Fabric admin must enable *Users can sync workspace items with GitHub repositories*. Then connect the workspace to this repo with folder `/fabric`.

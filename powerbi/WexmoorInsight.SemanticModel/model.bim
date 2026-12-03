@@ -495,10 +495,10 @@
           },
           {
             "name": "ED 4hr Local Target",
-            "expression": "0.78",
+            "expression": "IF ( NOT ISBLANK ( [ED Attendances] ), 0.78 )",
             "formatString": "0.0%",
             "displayFolder": "ED",
-            "description": "Local trust target for 4-hour performance (configurable).",
+            "description": "Local trust target for 4-hour performance (configurable). DEF-009 fix: blank where there is no activity.",
             "lineageTag": "575f8f51-4427-5c5b-992a-6cbb8b5e0acf"
           },
           {
