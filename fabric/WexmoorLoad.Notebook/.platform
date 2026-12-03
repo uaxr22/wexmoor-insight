@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "WexmoorLoad"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3ae05664-2306-51ec-bd74-5325adeae075"
+  }
+}

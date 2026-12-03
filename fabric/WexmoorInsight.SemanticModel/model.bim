@@ -1,0 +1,1414 @@
+{
+  "name": "WexmoorInsight",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-GB",
+    "sourceQueryCulture": "en-GB",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "dim_date",
+        "lineageTag": "ebd7b9c7-1a3e-5ccc-a303-4f8b2dfc78df",
+        "description": "Calendar and NHS financial year (April-March). Marked as the model date table.",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "lineageTag": "a41c3aff-aa92-53e0-a790-5836f678a425",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "lineageTag": "3823e0e3-c588-55f3-8295-b4e66f3220b1",
+            "summarizeBy": "none",
+            "isKey": true,
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "calendar_year",
+            "dataType": "int64",
+            "sourceColumn": "calendar_year",
+            "lineageTag": "5fce084d-d890-540c-9bf3-225742aa32fb",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_num",
+            "dataType": "int64",
+            "sourceColumn": "month_num",
+            "lineageTag": "42dc7f98-3479-52a3-b456-a4321787232c",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "lineageTag": "4bbc52ed-cc9f-5c28-a968-fc194f7caa6f",
+            "summarizeBy": "none",
+            "sortByColumn": "month_num"
+          },
+          {
+            "name": "month_year",
+            "dataType": "string",
+            "sourceColumn": "month_year",
+            "lineageTag": "4679c460-ba57-5dcf-85ec-d45a6a187f81",
+            "summarizeBy": "none",
+            "sortByColumn": "month_key"
+          },
+          {
+            "name": "month_key",
+            "dataType": "int64",
+            "sourceColumn": "month_key",
+            "lineageTag": "6c6b55fa-0068-51e1-84af-d4f139b74708",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "month_start",
+            "dataType": "dateTime",
+            "sourceColumn": "month_start",
+            "lineageTag": "9f1870f5-6899-5038-977d-c3792efbaba4",
+            "summarizeBy": "none",
+            "formatString": "mmm yyyy"
+          },
+          {
+            "name": "financial_year",
+            "dataType": "string",
+            "sourceColumn": "financial_year",
+            "lineageTag": "6a290874-cc83-59cd-adf1-7f079980f873",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "financial_quarter",
+            "dataType": "string",
+            "sourceColumn": "financial_quarter",
+            "lineageTag": "6700e7b7-1eb1-5bbf-90b7-972b483dbde9",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "lineageTag": "0e6a4e17-34c4-5f4b-880a-d285dae2da0d",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend",
+            "lineageTag": "2c93b063-62cc-5227-b172-80296e06cd23",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = fnGetTable(\"dim_date\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"date_key\", Int64.Type}, {\"date\", type date}, {\"calendar_year\", Int64.Type}, {\"month_num\", Int64.Type}, {\"month_name\", type text}, {\"month_year\", type text}, {\"month_key\", Int64.Type}, {\"month_start\", type date}, {\"financial_year\", type text}, {\"financial_quarter\", type text}, {\"day_name\", type text}, {\"is_weekend\", Int64.Type}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "dim_site",
+        "lineageTag": "feca7321-fa89-58f9-98ea-f82b9146ef85",
+        "description": "Trust hospital sites. site_key -1 = Unknown. Secured by RLS role 'Site Manager'.",
+        "columns": [
+          {
+            "name": "site_key",
+            "dataType": "int64",
+            "sourceColumn": "site_key",
+            "lineageTag": "0e4d4271-d3bd-53e8-923b-ab7df8e69bfb",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "site_code",
+            "dataType": "string",
+            "sourceColumn": "site_code",
+            "lineageTag": "4da3077d-827f-53ae-a9cc-84cd7e8d2560",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "site_name",
+            "dataType": "string",
+            "sourceColumn": "site_name",
+            "lineageTag": "55712803-ab1d-5615-90da-bdf8bb30d81e",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "locality",
+            "dataType": "string",
+            "sourceColumn": "locality",
+            "lineageTag": "61b4215d-6401-5c21-b899-361b424fbf9d",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "has_ed",
+            "dataType": "int64",
+            "sourceColumn": "has_ed",
+            "lineageTag": "0bd8d74a-28be-572e-afbe-0395cf7f57ea",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_site",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = fnGetTable(\"dim_site\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"site_key\", Int64.Type}, {\"site_code\", type text}, {\"site_name\", type text}, {\"locality\", type text}, {\"has_ed\", Int64.Type}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_specialty",
+        "lineageTag": "2c543c6f-2b24-589c-9735-74ed5d23c507",
+        "description": "Treatment function (specialty) and clinical division. specialty_key -1 = Unknown.",
+        "columns": [
+          {
+            "name": "specialty_key",
+            "dataType": "int64",
+            "sourceColumn": "specialty_key",
+            "lineageTag": "f6c640fd-9ef9-5ed3-bbc4-9e59383c9f79",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "specialty_code",
+            "dataType": "string",
+            "sourceColumn": "specialty_code",
+            "lineageTag": "837d9539-30d2-5f37-a45f-aeae001b90df",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "specialty_name",
+            "dataType": "string",
+            "sourceColumn": "specialty_name",
+            "lineageTag": "505913f0-c66f-5b74-82b4-56ca73543603",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "division",
+            "dataType": "string",
+            "sourceColumn": "division",
+            "lineageTag": "0fc35d34-d308-5593-885c-bd59d93930d2",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_specialty",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = fnGetTable(\"dim_specialty\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"specialty_key\", Int64.Type}, {\"specialty_code\", type text}, {\"specialty_name\", type text}, {\"division\", type text}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_patient",
+        "lineageTag": "0213d63a-e281-5a3f-9578-22536237a6eb",
+        "description": "Pseudonymised patient dimension (SCD Type 2). Holds no direct identifiers.",
+        "columns": [
+          {
+            "name": "patient_key",
+            "dataType": "int64",
+            "sourceColumn": "patient_key",
+            "lineageTag": "31bd9a18-c36e-5a9d-ae22-a8f2a5a24cc7",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "patient_pseudo_id",
+            "dataType": "string",
+            "sourceColumn": "patient_pseudo_id",
+            "lineageTag": "f49091e0-9809-54ba-b28e-227133ccf878",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sex",
+            "dataType": "string",
+            "sourceColumn": "sex",
+            "lineageTag": "b329e31b-00b0-581f-bc85-ed8524b25fc8",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_band",
+            "dataType": "string",
+            "sourceColumn": "age_band",
+            "lineageTag": "379fbd91-20e5-5062-bef8-56886c435962",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gp_practice_code",
+            "dataType": "string",
+            "sourceColumn": "gp_practice_code",
+            "lineageTag": "c8f3aa21-95fe-546d-a873-a1d0f5e45d60",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "postcode_district",
+            "dataType": "string",
+            "sourceColumn": "postcode_district",
+            "lineageTag": "12384116-4b71-5b69-b5cb-0eb372412ee8",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "valid_from",
+            "dataType": "dateTime",
+            "sourceColumn": "valid_from",
+            "lineageTag": "3ce322b8-6771-5297-9ab6-1eee3238d230",
+            "summarizeBy": "none",
+            "formatString": "General Date",
+            "isHidden": true
+          },
+          {
+            "name": "valid_to",
+            "dataType": "dateTime",
+            "sourceColumn": "valid_to",
+            "lineageTag": "de6e7232-f793-57fe-8766-e4039ef6dc4b",
+            "summarizeBy": "none",
+            "formatString": "General Date",
+            "isHidden": true
+          },
+          {
+            "name": "is_current",
+            "dataType": "int64",
+            "sourceColumn": "is_current",
+            "lineageTag": "b900741c-67c6-51b5-9b89-c2a7fed73938",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "version_no",
+            "dataType": "int64",
+            "sourceColumn": "version_no",
+            "lineageTag": "13b9d341-ea76-52c2-9527-e625f6dc1a32",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_patient",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = fnGetTable(\"dim_patient\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"patient_key\", Int64.Type}, {\"patient_pseudo_id\", type text}, {\"sex\", type text}, {\"age_band\", type text}, {\"gp_practice_code\", type text}, {\"postcode_district\", type text}, {\"valid_from\", type date}, {\"valid_to\", type date}, {\"is_current\", Int64.Type}, {\"version_no\", Int64.Type}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_ed_attendance",
+        "lineageTag": "5f419a86-06ec-5b8d-a336-768d0b46b80e",
+        "description": "One row per Emergency Department attendance (grain: attendance).",
+        "columns": [
+          {
+            "name": "ed_attendance_key",
+            "dataType": "int64",
+            "sourceColumn": "ed_attendance_key",
+            "lineageTag": "2b92d058-7a3b-52be-a843-1ff30ee60d9e",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "attendance_id",
+            "dataType": "string",
+            "sourceColumn": "attendance_id",
+            "lineageTag": "0dc8bb05-891e-56b9-bf3b-71c872bb3618",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "patient_key",
+            "dataType": "int64",
+            "sourceColumn": "patient_key",
+            "lineageTag": "841d5c4d-6edc-5202-90a6-da38e3a73668",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "site_key",
+            "dataType": "int64",
+            "sourceColumn": "site_key",
+            "lineageTag": "efc8f0f2-b864-5092-9ba0-0720e080fbb9",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "arrival_date_key",
+            "dataType": "int64",
+            "sourceColumn": "arrival_date_key",
+            "lineageTag": "21df0ac4-a05c-58af-8ff7-d6e4929657eb",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "arrival_datetime",
+            "dataType": "dateTime",
+            "sourceColumn": "arrival_datetime",
+            "lineageTag": "1311324a-145f-5431-a8eb-e6468875c7fa",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy hh:nn"
+          },
+          {
+            "name": "departure_datetime",
+            "dataType": "dateTime",
+            "sourceColumn": "departure_datetime",
+            "lineageTag": "96d08f18-7bd0-5735-9174-af0d2a2dd134",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy hh:nn"
+          },
+          {
+            "name": "minutes_in_dept",
+            "dataType": "int64",
+            "sourceColumn": "minutes_in_dept",
+            "lineageTag": "74d7621c-f406-54b3-bd02-ef2539313155",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "within_4hr_flag",
+            "dataType": "int64",
+            "sourceColumn": "within_4hr_flag",
+            "lineageTag": "202a1e5c-e336-565b-8f98-fa655853fa1e",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "over_12hr_flag",
+            "dataType": "int64",
+            "sourceColumn": "over_12hr_flag",
+            "lineageTag": "2ee3291c-9d07-5b9e-93b9-ee85c9799e38",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "admitted_flag",
+            "dataType": "int64",
+            "sourceColumn": "admitted_flag",
+            "lineageTag": "e109b2b5-7f88-59b5-8292-72da52b25507",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "arrival_mode",
+            "dataType": "string",
+            "sourceColumn": "arrival_mode",
+            "lineageTag": "89e4758f-0b4a-5012-b732-b37227be34c1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "acuity",
+            "dataType": "int64",
+            "sourceColumn": "acuity",
+            "lineageTag": "17339935-735c-556e-bfae-6fa89f0aee8d",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "disposal_code",
+            "dataType": "string",
+            "sourceColumn": "disposal_code",
+            "lineageTag": "1e9187be-92fe-5aed-9167-fec0a2135457",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_ed_attendance",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = fnGetTable(\"fact_ed_attendance\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"ed_attendance_key\", Int64.Type}, {\"attendance_id\", type text}, {\"patient_key\", Int64.Type}, {\"site_key\", Int64.Type}, {\"arrival_date_key\", Int64.Type}, {\"arrival_datetime\", type datetime}, {\"departure_datetime\", type datetime}, {\"minutes_in_dept\", Int64.Type}, {\"within_4hr_flag\", Int64.Type}, {\"over_12hr_flag\", Int64.Type}, {\"admitted_flag\", Int64.Type}, {\"arrival_mode\", type text}, {\"acuity\", Int64.Type}, {\"disposal_code\", type text}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "ED Attendances",
+            "expression": "COUNTROWS ( fact_ed_attendance )",
+            "formatString": "#,0",
+            "displayFolder": "ED",
+            "description": "Count of valid ED attendances by arrival date.",
+            "lineageTag": "a42b165e-c70d-5dac-98fe-10db71ea02d2"
+          },
+          {
+            "name": "ED Within 4 Hours",
+            "expression": "CALCULATE ( [ED Attendances], fact_ed_attendance[within_4hr_flag] = 1 )",
+            "formatString": "#,0",
+            "displayFolder": "ED",
+            "description": "Attendances with total time in department <= 240 minutes.",
+            "lineageTag": "81e503ec-fe5c-5e72-8665-81df058a54f3"
+          },
+          {
+            "name": "ED % Within 4 Hours",
+            "expression": "DIVIDE ( [ED Within 4 Hours], [ED Attendances] )",
+            "formatString": "0.0%",
+            "displayFolder": "ED",
+            "description": "4-hour performance: within 4 hours / all attendances.",
+            "lineageTag": "295fd95d-3790-5b66-bc62-dc291c32aecd"
+          },
+          {
+            "name": "ED 4hr Local Target",
+            "expression": "0.78",
+            "formatString": "0.0%",
+            "displayFolder": "ED",
+            "description": "Local trust target for 4-hour performance (configurable).",
+            "lineageTag": "575f8f51-4427-5c5b-992a-6cbb8b5e0acf"
+          },
+          {
+            "name": "ED 4hr Variance to Target",
+            "expression": [
+              "VAR _perf = [ED % Within 4 Hours]",
+              "RETURN IF ( NOT ISBLANK ( _perf ), _perf - [ED 4hr Local Target] )"
+            ],
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "ED",
+            "description": "Percentage-point variance from local target.",
+            "lineageTag": "d9fd25cd-f582-50ea-9a3c-5a65d8c47b57"
+          },
+          {
+            "name": "ED 12 Hour Waits",
+            "expression": [
+              "VAR _n = CALCULATE ( [ED Attendances], fact_ed_attendance[over_12hr_flag] = 1 )",
+              "RETURN IF ( NOT ISBLANK ( [ED Attendances] ), _n + 0 )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "ED",
+            "description": "Attendances with more than 720 minutes in department.",
+            "lineageTag": "a9069cbf-0a97-5d48-9764-5a21e09c7d7c"
+          },
+          {
+            "name": "ED Avg Minutes In Dept",
+            "expression": "AVERAGE ( fact_ed_attendance[minutes_in_dept] )",
+            "formatString": "#,0.0",
+            "displayFolder": "ED",
+            "description": "Mean total time in department (minutes).",
+            "lineageTag": "1eb43c4b-99dc-5009-91b0-3a53c7229e28"
+          },
+          {
+            "name": "ED Median Minutes In Dept",
+            "expression": "MEDIAN ( fact_ed_attendance[minutes_in_dept] )",
+            "formatString": "#,0",
+            "displayFolder": "ED",
+            "description": "Median total time in department (minutes).",
+            "lineageTag": "8f41e8ea-407f-57f7-bd5c-44030dd0193a"
+          },
+          {
+            "name": "ED Admission Conversion %",
+            "expression": "DIVIDE ( CALCULATE ( [ED Attendances], fact_ed_attendance[admitted_flag] = 1 ), [ED Attendances] )",
+            "formatString": "0.0%",
+            "displayFolder": "ED",
+            "description": "Share of ED attendances admitted.",
+            "lineageTag": "46483e6d-2189-51e2-8046-4f7079733f35"
+          },
+          {
+            "name": "ED Attendances PY",
+            "expression": "CALCULATE ( [ED Attendances], SAMEPERIODLASTYEAR ( dim_date[date] ) )",
+            "formatString": "#,0",
+            "displayFolder": "ED",
+            "description": "ED attendances in the same period last year.",
+            "lineageTag": "64fd0947-45b9-55de-8464-ede6acc3bb50"
+          },
+          {
+            "name": "ED Attendances YoY %",
+            "expression": "DIVIDE ( [ED Attendances] - [ED Attendances PY], [ED Attendances PY] )",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "displayFolder": "ED",
+            "description": "Year-on-year change in ED attendances.",
+            "lineageTag": "e18b2238-ec88-5667-baee-efd205eabbc8"
+          }
+        ]
+      },
+      {
+        "name": "fact_referral",
+        "lineageTag": "92a59e41-6faa-5cae-a110-9635520a874e",
+        "description": "One row per RTT referral pathway (accumulating snapshot). Trust-level: not site secured.",
+        "columns": [
+          {
+            "name": "referral_key",
+            "dataType": "int64",
+            "sourceColumn": "referral_key",
+            "lineageTag": "9c1f863b-c4c8-5638-9624-30e4e1c6b739",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "referral_id",
+            "dataType": "string",
+            "sourceColumn": "referral_id",
+            "lineageTag": "90f7321b-f241-58d3-9373-80033fe8e56f",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "patient_key",
+            "dataType": "int64",
+            "sourceColumn": "patient_key",
+            "lineageTag": "76b6f4d6-fa10-5799-acce-d54b7074e0be",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "specialty_key",
+            "dataType": "int64",
+            "sourceColumn": "specialty_key",
+            "lineageTag": "8bff922c-7677-597d-af1f-f4929a207b22",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "referral_date_key",
+            "dataType": "int64",
+            "sourceColumn": "referral_date_key",
+            "lineageTag": "c81f00e1-8c30-5e51-b966-b2de854fb8c5",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "clock_stop_date_key",
+            "dataType": "int64",
+            "sourceColumn": "clock_stop_date_key",
+            "lineageTag": "95e027e8-140e-566b-ba4a-b415d6b01561",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "referral_date",
+            "dataType": "dateTime",
+            "sourceColumn": "referral_date",
+            "lineageTag": "d69fbc2f-e8cc-5100-b76a-c6f65609d6ae",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "clock_stop_date",
+            "dataType": "dateTime",
+            "sourceColumn": "clock_stop_date",
+            "lineageTag": "c4ce1e4d-44b1-5d15-8800-b248bb991792",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "priority",
+            "dataType": "string",
+            "sourceColumn": "priority",
+            "lineageTag": "2044e881-1173-543d-875e-a10ce60d5753",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_open",
+            "dataType": "int64",
+            "sourceColumn": "is_open",
+            "lineageTag": "1240de7d-f829-53d0-a135-211e82ace36b",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "days_waited",
+            "dataType": "int64",
+            "sourceColumn": "days_waited",
+            "lineageTag": "dd960593-8a27-5ffc-a12d-27073dc48c22",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_referral",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = fnGetTable(\"fact_referral\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"referral_key\", Int64.Type}, {\"referral_id\", type text}, {\"patient_key\", Int64.Type}, {\"specialty_key\", Int64.Type}, {\"referral_date_key\", Int64.Type}, {\"clock_stop_date_key\", Int64.Type}, {\"referral_date\", type date}, {\"clock_stop_date\", type date}, {\"priority\", type text}, {\"is_open\", Int64.Type}, {\"days_waited\", Int64.Type}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "RTT Referrals Received",
+            "expression": "COUNTROWS ( fact_referral )",
+            "formatString": "#,0",
+            "displayFolder": "RTT",
+            "description": "Referrals received in period (by referral date).",
+            "lineageTag": "bfa1956b-0a44-5198-a318-d42436da7ac1"
+          },
+          {
+            "name": "RTT Waiting List",
+            "expression": [
+              "VAR _asAt = MIN ( MAX ( dim_date[date] ), [Data As At Date] )",
+              "RETURN",
+              "    IF (",
+              "        MIN ( dim_date[date] ) <= [Data As At Date],",
+              "        CALCULATE (",
+              "            COUNTROWS ( fact_referral ),",
+              "            REMOVEFILTERS ( dim_date ),",
+              "            fact_referral[referral_date] <= _asAt,",
+              "            ISBLANK ( fact_referral[clock_stop_date] ) || fact_referral[clock_stop_date] > _asAt",
+              "        ) + 0",
+              "    )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "RTT",
+            "description": "Incomplete pathways open at the end of the selected period (capped at the data-as-at date).",
+            "lineageTag": "b1d26bc4-3b9d-54ae-bf5f-4fb7dee1366e"
+          },
+          {
+            "name": "RTT Waiting 18+ Weeks",
+            "expression": [
+              "VAR _asAt = MIN ( MAX ( dim_date[date] ), [Data As At Date] )",
+              "RETURN",
+              "    IF (",
+              "        MIN ( dim_date[date] ) <= [Data As At Date],",
+              "        CALCULATE (",
+              "            COUNTROWS ( fact_referral ),",
+              "            REMOVEFILTERS ( dim_date ),",
+              "            fact_referral[referral_date] <= _asAt - 126,",
+              "            ISBLANK ( fact_referral[clock_stop_date] ) || fact_referral[clock_stop_date] > _asAt",
+              "        ) + 0",
+              "    )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "RTT",
+            "description": "Incomplete pathways waiting 126 days (18 weeks) or more.",
+            "lineageTag": "f9b00ade-f6b8-5a91-b376-5c471b31570d"
+          },
+          {
+            "name": "RTT % Within 18 Weeks",
+            "expression": "DIVIDE ( [RTT Waiting List] - [RTT Waiting 18+ Weeks], [RTT Waiting List] )",
+            "formatString": "0.0%",
+            "displayFolder": "RTT",
+            "description": "Share of incomplete pathways waiting under 18 weeks.",
+            "lineageTag": "91e7a6c7-571b-5ae0-8367-90cebb01d04a"
+          },
+          {
+            "name": "RTT 52+ Week Waiters",
+            "expression": [
+              "VAR _asAt = MIN ( MAX ( dim_date[date] ), [Data As At Date] )",
+              "RETURN",
+              "    IF (",
+              "        MIN ( dim_date[date] ) <= [Data As At Date],",
+              "        CALCULATE (",
+              "            COUNTROWS ( fact_referral ),",
+              "            REMOVEFILTERS ( dim_date ),",
+              "            fact_referral[referral_date] <= _asAt - 364,",
+              "            ISBLANK ( fact_referral[clock_stop_date] ) || fact_referral[clock_stop_date] > _asAt",
+              "        ) + 0",
+              "    )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "RTT",
+            "description": "Incomplete pathways waiting 364 days (52 weeks) or more.",
+            "lineageTag": "d26f9716-7263-5816-a5d6-6be74249028a"
+          },
+          {
+            "name": "RTT Clock Stops",
+            "expression": [
+              "CALCULATE (",
+              "    COUNTROWS ( fact_referral ),",
+              "    USERELATIONSHIP ( fact_referral[clock_stop_date_key], dim_date[date_key] ),",
+              "    fact_referral[is_open] = 0",
+              ")"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "RTT",
+            "description": "Completed pathways by clock-stop date. (DEF-003 fix: excludes open pathways when no date filter applies.)",
+            "lineageTag": "59bcbf3a-3759-54fc-9319-35807ca7f447"
+          },
+          {
+            "name": "RTT Median Weeks Waited (Completed)",
+            "expression": [
+              "DIVIDE (",
+              "    CALCULATE (",
+              "        MEDIAN ( fact_referral[days_waited] ),",
+              "        USERELATIONSHIP ( fact_referral[clock_stop_date_key], dim_date[date_key] ),",
+              "        fact_referral[is_open] = 0",
+              "    ),",
+              "    7",
+              ")"
+            ],
+            "formatString": "#,0.0",
+            "displayFolder": "RTT",
+            "description": "Median weeks waited for pathways completed in period.",
+            "lineageTag": "5ba3a6cf-f3e8-53fe-b8f6-952539461f9f"
+          }
+        ]
+      },
+      {
+        "name": "fact_admission",
+        "lineageTag": "67211e24-d428-5eda-bf91-bd59c9c4de40",
+        "description": "One row per inpatient spell (grain: hospital provider spell).",
+        "columns": [
+          {
+            "name": "admission_key",
+            "dataType": "int64",
+            "sourceColumn": "admission_key",
+            "lineageTag": "0ae39789-7cc9-5de9-b95d-7e5bd25e6278",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "spell_id",
+            "dataType": "string",
+            "sourceColumn": "spell_id",
+            "lineageTag": "d6db1561-83fe-5563-9d5f-d7b2d6960e6d",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "patient_key",
+            "dataType": "int64",
+            "sourceColumn": "patient_key",
+            "lineageTag": "2e4076ef-0d40-55b0-8fea-78f285e93645",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "site_key",
+            "dataType": "int64",
+            "sourceColumn": "site_key",
+            "lineageTag": "d27c4952-0339-530d-b0ae-759b47c3da68",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "specialty_key",
+            "dataType": "int64",
+            "sourceColumn": "specialty_key",
+            "lineageTag": "d8d297b8-89b2-5ecb-a8c1-723cb0d7b8e4",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "admission_date_key",
+            "dataType": "int64",
+            "sourceColumn": "admission_date_key",
+            "lineageTag": "e6398176-880d-56af-b7f8-3efcfc9a8324",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "discharge_date_key",
+            "dataType": "int64",
+            "sourceColumn": "discharge_date_key",
+            "lineageTag": "508bc48b-34af-5856-ae0d-22f36b6bf5fa",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "admission_datetime",
+            "dataType": "dateTime",
+            "sourceColumn": "admission_datetime",
+            "lineageTag": "d04974a5-4d23-56b1-934b-3be7df3903bb",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy hh:nn"
+          },
+          {
+            "name": "discharge_datetime",
+            "dataType": "dateTime",
+            "sourceColumn": "discharge_datetime",
+            "lineageTag": "50442caa-500a-5505-b05a-2d5227826264",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy hh:nn"
+          },
+          {
+            "name": "admission_method_code",
+            "dataType": "string",
+            "sourceColumn": "admission_method_code",
+            "lineageTag": "9618f756-a29f-5c90-8bac-77c0f206db9f",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "admission_type",
+            "dataType": "string",
+            "sourceColumn": "admission_type",
+            "lineageTag": "d5674730-5270-58e8-b80f-55df55050ec4",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_discharged",
+            "dataType": "int64",
+            "sourceColumn": "is_discharged",
+            "lineageTag": "0f9ef485-eeb4-5a69-9bda-597c4926dcf7",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "los_days",
+            "dataType": "int64",
+            "sourceColumn": "los_days",
+            "lineageTag": "4045f25a-cd00-5fba-9d80-a40118a2abb3",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "readmitted_30d_flag",
+            "dataType": "int64",
+            "sourceColumn": "readmitted_30d_flag",
+            "lineageTag": "cb1ad7a4-2db8-5539-98ec-6eb6ed7c5d68",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_admission",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = fnGetTable(\"fact_admission\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"admission_key\", Int64.Type}, {\"spell_id\", type text}, {\"patient_key\", Int64.Type}, {\"site_key\", Int64.Type}, {\"specialty_key\", Int64.Type}, {\"admission_date_key\", Int64.Type}, {\"discharge_date_key\", Int64.Type}, {\"admission_datetime\", type datetime}, {\"discharge_datetime\", type datetime}, {\"admission_method_code\", type text}, {\"admission_type\", type text}, {\"is_discharged\", Int64.Type}, {\"los_days\", Int64.Type}, {\"readmitted_30d_flag\", Int64.Type}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Admissions",
+            "expression": "COUNTROWS ( fact_admission )",
+            "formatString": "#,0",
+            "displayFolder": "Inpatients",
+            "description": "Spells by admission date.",
+            "lineageTag": "e9103434-8cfe-5153-981e-c3bc4c8f43aa"
+          },
+          {
+            "name": "Emergency Admissions",
+            "expression": "CALCULATE ( [Admissions], fact_admission[admission_type] = \"Emergency\" )",
+            "formatString": "#,0",
+            "displayFolder": "Inpatients",
+            "description": "Emergency spells (method 21-28).",
+            "lineageTag": "4296928e-8fd8-5b5c-93b5-747597f79c94"
+          },
+          {
+            "name": "Elective Admissions",
+            "expression": "CALCULATE ( [Admissions], fact_admission[admission_type] = \"Elective\" )",
+            "formatString": "#,0",
+            "displayFolder": "Inpatients",
+            "description": "Elective spells (method 11-13).",
+            "lineageTag": "2eaae08c-f1f1-55a9-99e0-cdc15eed42e4"
+          },
+          {
+            "name": "Discharges",
+            "expression": [
+              "CALCULATE (",
+              "    COUNTROWS ( fact_admission ),",
+              "    USERELATIONSHIP ( fact_admission[discharge_date_key], dim_date[date_key] ),",
+              "    fact_admission[is_discharged] = 1",
+              ")"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Inpatients",
+            "description": "Spells by discharge date. (DEF-003 fix: excludes undischarged spells when no date filter applies.)",
+            "lineageTag": "536b8819-bb24-5347-ba03-3bfc62b4ef21"
+          },
+          {
+            "name": "Average LOS (Days)",
+            "expression": "CALCULATE ( AVERAGE ( fact_admission[los_days] ), USERELATIONSHIP ( fact_admission[discharge_date_key], dim_date[date_key] ) )",
+            "formatString": "#,0.00",
+            "displayFolder": "Inpatients",
+            "description": "Mean length of stay of spells discharged in period (midnights).",
+            "lineageTag": "2b14582f-aee1-5e1f-b064-be44cbe91254"
+          },
+          {
+            "name": "30-Day Readmission Rate",
+            "expression": [
+              "DIVIDE (",
+              "    CALCULATE ( SUM ( fact_admission[readmitted_30d_flag] ), USERELATIONSHIP ( fact_admission[discharge_date_key], dim_date[date_key] ) ),",
+              "    [Discharges]",
+              ")"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Inpatients",
+            "description": "Discharges followed by an emergency readmission within 30 days / discharges.",
+            "lineageTag": "205bb938-58c3-5632-83bf-a46ad697c4ee"
+          }
+        ]
+      },
+      {
+        "name": "etl_control",
+        "lineageTag": "f557242e-ce2f-52a9-a27a-894dcff344dc",
+        "description": "ETL batch control: row-count reconciliation per source (assurance page).",
+        "columns": [
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "lineageTag": "3bd658ab-aaec-5a43-bb82-4773af9e1f94",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "run_utc",
+            "dataType": "dateTime",
+            "sourceColumn": "run_utc",
+            "lineageTag": "18184331-32d7-5afd-9bee-4242a50b416e",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy hh:nn"
+          },
+          {
+            "name": "extract_date",
+            "dataType": "dateTime",
+            "sourceColumn": "extract_date",
+            "lineageTag": "b388ffe8-f14b-507e-ae20-043d85259f71",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "source_table",
+            "dataType": "string",
+            "sourceColumn": "source_table",
+            "lineageTag": "49ddd37a-3fa2-54e4-9858-d93b47c4033b",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "target_table",
+            "dataType": "string",
+            "sourceColumn": "target_table",
+            "lineageTag": "3d22d380-ab2e-568d-9996-dc4b332ef250",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_rows",
+            "dataType": "int64",
+            "sourceColumn": "source_rows",
+            "lineageTag": "ef1e03ab-e31e-5b8b-a1c2-370ceb175e1e",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "duplicates_removed",
+            "dataType": "int64",
+            "sourceColumn": "duplicates_removed",
+            "lineageTag": "58183dfe-bf1a-53be-b700-d50051911187",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "rejected_rows",
+            "dataType": "int64",
+            "sourceColumn": "rejected_rows",
+            "lineageTag": "dc271a53-1d92-5456-9903-657e0b238c3e",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "loaded_rows",
+            "dataType": "int64",
+            "sourceColumn": "loaded_rows",
+            "lineageTag": "5b187dc5-5187-58aa-a439-90f642405211",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "lineageTag": "d423d04d-201f-5554-ae54-4bdc382567f5",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "etl_control",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = fnGetTable(\"etl_control\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"batch_id\", type text}, {\"run_utc\", type datetime}, {\"extract_date\", type date}, {\"source_table\", type text}, {\"target_table\", type text}, {\"source_rows\", Int64.Type}, {\"duplicates_removed\", Int64.Type}, {\"rejected_rows\", Int64.Type}, {\"loaded_rows\", Int64.Type}, {\"status\", type text}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Data As At Date",
+            "expression": "MAX ( etl_control[extract_date] )",
+            "formatString": "dd/mm/yyyy",
+            "displayFolder": "Assurance",
+            "description": "Extract (data-as-at) date of the loaded batch.",
+            "lineageTag": "a76f8de4-fde1-5606-a994-c53d98dd75f5"
+          },
+          {
+            "name": "Last Refresh (UTC)",
+            "expression": "MAX ( etl_control[run_utc] )",
+            "formatString": "dd/mm/yyyy hh:nn",
+            "displayFolder": "Assurance",
+            "description": "Time the ETL batch completed.",
+            "lineageTag": "27eea67b-da65-5d66-8606-1006d32abb84"
+          },
+          {
+            "name": "Source Rows",
+            "expression": "SUM ( etl_control[source_rows] )",
+            "formatString": "#,0",
+            "displayFolder": "Assurance",
+            "description": "Rows received from source systems.",
+            "lineageTag": "2c5bc94a-bc12-5789-a96f-6dd23e35d6f1"
+          },
+          {
+            "name": "Loaded Rows",
+            "expression": "SUM ( etl_control[loaded_rows] )",
+            "formatString": "#,0",
+            "displayFolder": "Assurance",
+            "description": "Rows loaded to the warehouse.",
+            "lineageTag": "5c8b88a5-e79a-5fa4-8243-9a83a2713d70"
+          },
+          {
+            "name": "Rejected Rows",
+            "expression": "SUM ( etl_control[rejected_rows] )",
+            "formatString": "#,0",
+            "displayFolder": "Assurance",
+            "description": "Rows quarantined by DQ reject rules.",
+            "lineageTag": "332b47f9-91f9-5b66-b795-50b2846d0f32"
+          },
+          {
+            "name": "Duplicates Removed",
+            "expression": "SUM ( etl_control[duplicates_removed] )",
+            "formatString": "#,0",
+            "displayFolder": "Assurance",
+            "description": "Exact duplicate rows removed.",
+            "lineageTag": "da22ed03-c6cb-5396-b7b7-703b444b0b85"
+          },
+          {
+            "name": "Load Completeness %",
+            "expression": "DIVIDE ( [Loaded Rows], [Source Rows] - [Duplicates Removed] )",
+            "formatString": "0.00%",
+            "displayFolder": "Assurance",
+            "description": "Loaded / (source - duplicates).",
+            "lineageTag": "ffe514f1-5f33-5181-9869-c1db6200de8c"
+          },
+          {
+            "name": "Tables Reconciled",
+            "expression": "CALCULATE ( COUNTROWS ( etl_control ), etl_control[status] = \"RECONCILED\" ) + 0",
+            "formatString": "0",
+            "displayFolder": "Assurance",
+            "description": "Source tables whose counts reconcile.",
+            "lineageTag": "931f664d-da4a-5eec-8605-721259700f1f"
+          }
+        ]
+      },
+      {
+        "name": "dq_rule_summary",
+        "lineageTag": "b68dfeda-f8a0-59bd-bc52-8d87d625098f",
+        "description": "Data quality rule outcomes for the latest batch.",
+        "columns": [
+          {
+            "name": "batch_id",
+            "dataType": "string",
+            "sourceColumn": "batch_id",
+            "lineageTag": "ab0175c8-b539-5d5a-b382-ca2a15d76e0d",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "rule_id",
+            "dataType": "string",
+            "sourceColumn": "rule_id",
+            "lineageTag": "77d4382c-415b-5b23-a573-0fb5df71238a",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_table",
+            "dataType": "string",
+            "sourceColumn": "source_table",
+            "lineageTag": "8270d532-9bdc-5531-8ba0-0f87dd409efd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rule_description",
+            "dataType": "string",
+            "sourceColumn": "rule_description",
+            "lineageTag": "3e8bae81-b738-5a1f-bf78-99ad857696e4",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "action",
+            "dataType": "string",
+            "sourceColumn": "action",
+            "lineageTag": "37e676d9-c50a-537a-aa33-dcb61a7e7886",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "affected_rows",
+            "dataType": "int64",
+            "sourceColumn": "affected_rows",
+            "lineageTag": "19a87e5a-4348-58a8-8fe0-168780b6d1e5",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dq_rule_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = fnGetTable(\"dq_rule_summary\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"batch_id\", type text}, {\"rule_id\", type text}, {\"source_table\", type text}, {\"rule_description\", type text}, {\"action\", type text}, {\"affected_rows\", Int64.Type}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "DQ Affected Rows",
+            "expression": "SUM ( dq_rule_summary[affected_rows] )",
+            "formatString": "#,0",
+            "displayFolder": "Assurance",
+            "description": "Rows affected by DQ rules.",
+            "lineageTag": "4c24198c-daa5-5aec-aae6-c36235dabe5c"
+          }
+        ]
+      },
+      {
+        "name": "sec_user_site",
+        "lineageTag": "42381ce3-87c6-5e0c-bc50-695fc18344d9",
+        "description": "RLS mapping of user principal name to permitted site codes. Hidden.",
+        "columns": [
+          {
+            "name": "user_email",
+            "dataType": "string",
+            "sourceColumn": "user_email",
+            "lineageTag": "d71180e1-a67c-5a5c-b695-ef82d8fc6a48",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "site_code",
+            "dataType": "string",
+            "sourceColumn": "site_code",
+            "lineageTag": "39de8b6d-060f-5792-9610-1fbcfe65617d",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "sec_user_site",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = fnGetTable(\"sec_user_site\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"user_email\", type text}, {\"site_code\", type text}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "isHidden": true
+      }
+    ],
+    "relationships": [
+      {
+        "name": "739d977f-f918-526c-b19a-b0a7a393c979",
+        "fromTable": "fact_ed_attendance",
+        "fromColumn": "arrival_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "43bbabed-3d31-5046-9f6f-a6f2dbcba86a",
+        "fromTable": "fact_ed_attendance",
+        "fromColumn": "site_key",
+        "toTable": "dim_site",
+        "toColumn": "site_key"
+      },
+      {
+        "name": "a87e0f9d-f851-5faf-b2ce-add29ea1a8da",
+        "fromTable": "fact_ed_attendance",
+        "fromColumn": "patient_key",
+        "toTable": "dim_patient",
+        "toColumn": "patient_key"
+      },
+      {
+        "name": "4720915c-5b75-5253-a3f5-784dc12d0d79",
+        "fromTable": "fact_referral",
+        "fromColumn": "referral_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "12d1535d-98ee-5d36-97f1-931d299104ce",
+        "fromTable": "fact_referral",
+        "fromColumn": "clock_stop_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key",
+        "isActive": false
+      },
+      {
+        "name": "c8a3f5d4-e5f1-5cdd-b6fa-dd00abb878b4",
+        "fromTable": "fact_referral",
+        "fromColumn": "specialty_key",
+        "toTable": "dim_specialty",
+        "toColumn": "specialty_key"
+      },
+      {
+        "name": "59f625e0-3650-5819-899c-1a0eb284b149",
+        "fromTable": "fact_referral",
+        "fromColumn": "patient_key",
+        "toTable": "dim_patient",
+        "toColumn": "patient_key"
+      },
+      {
+        "name": "df0780d7-adcc-510e-a95e-65c39b87b7c8",
+        "fromTable": "fact_admission",
+        "fromColumn": "admission_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "8b86df0e-8ca7-55fc-a5c8-9463ad31cb58",
+        "fromTable": "fact_admission",
+        "fromColumn": "discharge_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key",
+        "isActive": false
+      },
+      {
+        "name": "cfa68c6b-8364-56fa-8e93-e64b9be0b486",
+        "fromTable": "fact_admission",
+        "fromColumn": "site_key",
+        "toTable": "dim_site",
+        "toColumn": "site_key"
+      },
+      {
+        "name": "dd06af86-1131-5fde-98a0-b920445886fa",
+        "fromTable": "fact_admission",
+        "fromColumn": "specialty_key",
+        "toTable": "dim_specialty",
+        "toColumn": "specialty_key"
+      },
+      {
+        "name": "5ac9d8d7-f533-5b7a-bafe-623177cdc5d3",
+        "fromTable": "fact_admission",
+        "fromColumn": "patient_key",
+        "toTable": "dim_patient",
+        "toColumn": "patient_key"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Site Manager",
+        "description": "Dynamic RLS: sees only sites mapped to their UPN in sec_user_site. RTT is trust-level by design.",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_site",
+            "filterExpression": "dim_site[site_code] IN CALCULATETABLE ( VALUES ( sec_user_site[site_code] ), sec_user_site[user_email] = LOWER ( USERPRINCIPALNAME () ) )"
+          },
+          {
+            "name": "sec_user_site",
+            "filterExpression": "sec_user_site[user_email] = LOWER ( USERPRINCIPALNAME () )"
+          }
+        ]
+      },
+      {
+        "name": "Trust-wide",
+        "description": "Executive / BI team: all sites.",
+        "modelPermission": "read"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "lineageTag": "f7623f38-7f58-55c1-bb43-1a629340b009",
+        "description": "Folder containing the warehouse CSV exports (powerbi/data). Must end with a backslash.",
+        "expression": "\"C:\\WexmoorInsight\\powerbi\\data\\\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+      },
+      {
+        "name": "SqlServer",
+        "kind": "m",
+        "lineageTag": "0e7a1431-6368-5e0a-b602-cd9368805e62",
+        "description": "Fabric lakehouse SQL analytics endpoint.",
+        "expression": "\"5fejgjq3jd3etp2wyf54zhgihm-2nvqw3gvyo7efbq4kndad4wyyy.datawarehouse.fabric.microsoft.com\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+      },
+      {
+        "name": "SqlDatabase",
+        "kind": "m",
+        "lineageTag": "eefa6791-56ff-545f-aa6b-9796b97dc530",
+        "expression": "\"wexmoor_lh\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+      },
+      {
+        "name": "fnGetTable",
+        "kind": "m",
+        "lineageTag": "fef2b415-61f2-5248-8f48-c79adc38e48f",
+        "description": "Returns a warehouse table from the Fabric lakehouse SQL analytics endpoint.",
+        "expression": [
+          "(tableName as text) as table =>",
+          "let",
+          "    Source = Sql.Database(SqlServer, SqlDatabase){[Schema = \"dbo\", Item = tableName]}[Data]",
+          "in",
+          "    Source"
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.140"
+      }
+    ]
+  }
+}

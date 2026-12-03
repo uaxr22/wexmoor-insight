@@ -37,7 +37,7 @@ jobs:
 
       - name: PBIP artefacts committed match the generator
         run: |
-          git diff --exit-code -- powerbi/WexmoorInsight.SemanticModel powerbi/WexmoorInsight.Report \
+          git diff --exit-code -- powerbi/WexmoorInsight.SemanticModel powerbi/WexmoorInsight.Report fabric \
             || (echo "::error::model.bim/report.json are out of date - run 'make build' and commit" && exit 1)
 
       - name: Smoke pack

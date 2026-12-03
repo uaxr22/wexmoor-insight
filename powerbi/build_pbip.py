@@ -468,18 +468,97 @@ def write_json(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def main() -> None:
-    sm, rp = HERE / f"{NAME}.SemanticModel", HERE / f"{NAME}.Report"
-    write_json(HERE / f"{NAME}.pbip", {"version": "1.0", "artifacts": [{"report": {"path": f"{NAME}.Report"}}],
-                                       "settings": {"enableAutoRecovery": True}})
+# ----------------------------------------------------------------------------- Microsoft Fabric target
+# A second copy of the project in /fabric, read by Fabric Git integration. Identical model and report,
+# but tables are read from the Fabric lakehouse SQL analytics endpoint, plus a notebook that loads it.
+FABRIC = {
+    "workspace_id": "6c0b6bd3-c3d5-42be-861c-534601f2d8c6",
+    "lakehouse_id": "73b2b53e-c5a9-4701-a3da-d59f1f57d0bf",
+    "lakehouse": "wexmoor_lh",
+    "sql_endpoint": "5fejgjq3jd3etp2wyf54zhgihm-2nvqw3gvyo7efbq4kndad4wyyy.datawarehouse.fabric.microsoft.com",
+    "data_url": "https://raw.githubusercontent.com/uaxr22/wexmoor-insight/main/powerbi/data/",
+}
+SQL_SOURCE_LINE = '    Source = Sql.Database(SqlServer, SqlDatabase){[Schema = "dbo", Item = tableName]}[Data]'
+
+
+def build_fabric_model() -> dict:
+    model = build_model()
+    for e in model["model"]["expressions"]:
+        if e["name"] == "fnGetTable":
+            e["expression"] = [SQL_SOURCE_LINE if ln.strip().startswith("Source =") else ln for ln in e["expression"]]
+            e["description"] = "Returns a warehouse table from the Fabric lakehouse SQL analytics endpoint."
+        elif e["name"] == "SqlServer":
+            e["expression"] = f'"{FABRIC["sql_endpoint"]}" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]'
+            e["description"] = "Fabric lakehouse SQL analytics endpoint."
+        elif e["name"] == "SqlDatabase":
+            e["expression"] = f'"{FABRIC["lakehouse"]}" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]'
+    return model
+
+
+def notebook_source() -> str:
+    tables = list(TABLES)
+    cell = f'''# Loads the Wexmoor warehouse export (powerbi/data/*.csv in the GitHub repo) into lakehouse tables dbo.<name>.
+# Columns are stored as text exactly as exported; the semantic model types them (same as the CSV path).
+import pandas as pd
+from pyspark.sql.types import StructType, StructField, StringType
+
+BASE = "{FABRIC["data_url"]}"
+ROOT = "abfss://{FABRIC["workspace_id"]}@onelake.dfs.fabric.microsoft.com/{FABRIC["lakehouse_id"]}/Tables/dbo"
+TABLES = {tables!r}
+
+results = []
+for t in TABLES:
+    pdf = pd.read_csv(BASE + t + ".csv", dtype=str, keep_default_na=False)
+    pdf = pdf.astype(object).where(pdf != "", None)
+    schema = StructType([StructField(c, StringType(), True) for c in pdf.columns])
+    sdf = spark.createDataFrame(pdf.values.tolist(), schema)
+    sdf.write.format("delta").mode("overwrite").option("overwriteSchema", "true").save(f"{{ROOT}}/{{t}}")
+    results.append((t, len(pdf)))
+    print(f"{{t}}: {{len(pdf):,}} rows")
+
+# Reconciliation: rows written must equal rows in the export (TC-SIT-001 in Fabric)
+for t, n in results:
+    m = spark.read.format("delta").load(f"{{ROOT}}/{{t}}").count()
+    assert m == n, f"{{t}}: wrote {{m}} rows, export has {{n}}"
+print("All", len(results), "tables loaded and reconciled")'''
+    meta_kernel = ["# META {", '# META   "kernel_info": {', '# META     "name": "synapse_pyspark"', "# META   },",
+                   '# META   "dependencies": {}', "# META }"]
+    meta_cell = ["# META {", '# META   "language": "python",', '# META   "language_group": "synapse_pyspark"', "# META }"]
+    parts = ["# Fabric notebook source", "", "# METADATA ********************", "", *meta_kernel, "",
+             "# MARKDOWN ********************", "", "# # Wexmoor Insight - load lakehouse",
+             "# Run this once (and after each new export) before refreshing the WexmoorInsight semantic model.", "",
+             "# CELL ********************", "", cell, "", "# METADATA ********************", "", *meta_cell, ""]
+    return "\n".join(parts)
+
+
+def write_project(base: Path, model: dict, logical_suffix: str = "") -> None:
+    sm, rp = base / f"{NAME}.SemanticModel", base / f"{NAME}.Report"
     write_json(sm / "definition.pbism", {"version": "1.0", "settings": {}})
-    write_json(sm / "model.bim", build_model())
-    write_json(sm / ".platform", platform("SemanticModel"))
+    write_json(sm / "model.bim", model)
     write_json(rp / "definition.pbir", {"version": "4.0", "datasetReference": {"byPath": {"path": f"../{NAME}.SemanticModel"}}})
     write_json(rp / "report.json", build_report())
-    write_json(rp / ".platform", platform("Report"))
+    for folder, kind in [(sm, "SemanticModel"), (rp, "Report")]:
+        pl = platform(kind)
+        pl["config"]["logicalId"] = _id("platform", kind + logical_suffix)
+        write_json(folder / ".platform", pl)
+
+
+def main() -> None:
+    write_json(HERE / f"{NAME}.pbip", {"version": "1.0", "artifacts": [{"report": {"path": f"{NAME}.Report"}}],
+                                       "settings": {"enableAutoRecovery": True}})
+    write_project(HERE, build_model())
     (HERE / ".gitignore").write_text("**/.pbi/localSettings.json\n**/.pbi/cache.abf\n")
     print(f"PBIP written to {HERE}")
+
+    fab = HERE.parent / "fabric"
+    write_project(fab, build_fabric_model(), "-fabric")
+    nb = fab / "WexmoorLoad.Notebook"
+    nb.mkdir(parents=True, exist_ok=True)
+    (nb / "notebook-content.py").write_text(notebook_source(), encoding="utf-8")
+    write_json(nb / ".platform", {"$schema": platform("Notebook")["$schema"],
+                                  "metadata": {"type": "Notebook", "displayName": "WexmoorLoad"},
+                                  "config": {"version": "2.0", "logicalId": _id("platform", "Notebook-fabric")}})
+    print(f"Fabric items written to {fab}")
 
 
 if __name__ == "__main__":
