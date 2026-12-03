@@ -58,6 +58,6 @@ This route needs no service principal or GitHub tenant setting. It is how the cu
 - Refresh: Completed, once the cloud connection was mapped.
 - DAX-001: passed on all 11 KPIs, matching the oracle exactly.
 
-Screenshots of the live dashboards are in `docs/evidence/`.
+A second run (03/12/2026 21:38) deployed the DEF-009 fix. It kept the connection mapping, refreshed successfully and re-passed DAX-001. Screenshots of the live dashboards are in `docs/evidence/`.
 
 To use Fabric's own Git sync instead, a Fabric admin must enable *Users can sync workspace items with GitHub repositories*. Then connect the workspace to this repo with folder `/fabric`.
