@@ -23,8 +23,37 @@ env:
   PBI_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
 
 jobs:
-  deploy-dev:
+  preflight:
+    name: Check deployment configuration
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
+    steps:
+      - id: check
+        env:
+          HAS_TENANT: ${{ secrets.AZURE_TENANT_ID != '' }}
+          HAS_CLIENT: ${{ secrets.AZURE_CLIENT_ID != '' }}
+          HAS_SECRET: ${{ secrets.AZURE_CLIENT_SECRET != '' }}
+          WS_DEV: ${{ vars.PBI_WORKSPACE_DEV }}
+        run: |
+          missing=""
+          [ "$HAS_TENANT" = "true" ] || missing="$missing secret:AZURE_TENANT_ID"
+          [ "$HAS_CLIENT" = "true" ] || missing="$missing secret:AZURE_CLIENT_ID"
+          [ "$HAS_SECRET" = "true" ] || missing="$missing secret:AZURE_CLIENT_SECRET"
+          [ -n "$WS_DEV" ] || missing="$missing variable:PBI_WORKSPACE_DEV"
+          if [ -n "$missing" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Deployment not configured::Missing$missing - see docs/10-deployment-setup.md. Deployment skipped."
+            echo "### Deployment skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "Missing:$missing. Follow docs/10-deployment-setup.md." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy-dev:
+    needs: preflight
+    if: ${{ needs.preflight.outputs.configured == 'true' }}
     runs-on: ubuntu-latest
     environment: dev
     outputs:

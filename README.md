@@ -28,6 +28,7 @@ Windows without make: `set PYTHONPATH=src`, then run `python -m wexmoor.generate
 | 7 | [Test completion report and certificate](docs/07-test-completion-report-and-certificate.md) |
 | 8 | [Manual test scripts](docs/08-manual-test-scripts.md) |
 | 9 | [Knowledge transfer and runbook](docs/09-knowledge-transfer.md) |
+| 10 | [Deployment setup (Power BI Service)](docs/10-deployment-setup.md) |
 | – | [Business and DQ rules](docs/business-rules.md) · [Test case register](test-management/test_cases.csv) · [RTM](test-management/requirements.csv) · [Regression pack](test-management/regression_pack.csv) |
 
 ## Architecture
