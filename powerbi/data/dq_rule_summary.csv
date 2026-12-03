@@ -1,0 +1,20 @@
+batch_id,rule_id,source_table,rule_description,action,affected_rows
+B20261203191441,ED-03,eds_attendances,Arrival after extract cut-off (future dated),Reject (quarantine),10
+B20261203191441,ED-02,eds_attendances,Departure before arrival,Reject (quarantine),40
+B20261203191441,RTT-02,pas_referrals,Referral received after extract date (future dated),Reject (quarantine),20
+B20261203191441,ADM-02,pas_admissions,Invalid admission method code,Reject (quarantine),10
+B20261203191441,ADM-01,pas_admissions,Discharge before admission,Reject (quarantine),25
+B20261203191441,PAT-01,pas_patients,NHS number fails modulus 11 check,Reject (quarantine),22
+B20261203191441,ED-01,eds_attendances,Departure date/time missing,Reject (quarantine),30
+B20261203191441,RTT-01,pas_referrals,Clock stop before referral received,Reject (quarantine),30
+B20261203191441,PAT-00,pas_patients,Exact duplicate record,Remove duplicate,15
+B20261203191441,ED-00,eds_attendances,Exact duplicate record,Remove duplicate,120
+B20261203191441,RTT-00,pas_referrals,Exact duplicate record,Remove duplicate,20
+B20261203191441,ADM-00,pas_admissions,Exact duplicate record,Remove duplicate,15
+B20261203191441,PAT-W1,pas_patients,Date of birth missing - age band set to Unknown,Warn,10
+B20261203191441,ED-W1,eds_attendances,Site code had spaces/lower case - cleansed,Cleanse,25
+B20261203191441,ED-W2,eds_attendances,Site code not in reference data - Unknown site,Default to Unknown,15
+B20261203191441,ED-W3,eds_attendances,Patient not found on PAS - Unknown patient,Default to Unknown,279
+B20261203191441,RTT-W1,pas_referrals,Specialty code not in reference data - Unknown specialty,Default to Unknown,25
+B20261203191441,RTT-W2,pas_referrals,Patient not found on PAS - Unknown patient,Default to Unknown,75
+B20261203191441,ADM-W1,pas_admissions,Patient not found on PAS - Unknown patient,Default to Unknown,115

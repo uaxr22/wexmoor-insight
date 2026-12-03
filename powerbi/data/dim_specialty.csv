@@ -1,0 +1,14 @@
+specialty_key,specialty_code,specialty_name,division
+-1,UNK,Unknown,Unknown
+1,100,General Surgery,Surgery
+2,101,Urology,Surgery
+3,110,Trauma and Orthopaedics,Surgery
+4,120,Ear Nose and Throat,Surgery
+5,130,Ophthalmology,Surgery
+6,300,General Internal Medicine,Medicine
+7,301,Gastroenterology,Medicine
+8,320,Cardiology,Medicine
+9,330,Dermatology,Medicine
+10,340,Respiratory Medicine,Medicine
+11,400,Neurology,Medicine
+12,502,Gynaecology,Women and Children

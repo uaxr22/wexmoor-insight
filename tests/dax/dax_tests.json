@@ -1,0 +1,16 @@
+{
+  "description": "DAX regression pack. Each test runs a DAX query against the semantic model and compares with oracle-derived expected results. 'role'/'user' run the query under RLS impersonation.",
+  "tolerance": 1e-9,
+  "tests": [
+    {"id": "DAX-001", "tc": "TC-KPI-001", "query": "DAX-001_headline_kpis.dax", "keys": []},
+    {"id": "DAX-002", "tc": "TC-KPI-002", "query": "DAX-002_ed_by_site.dax", "keys": ["site_code"]},
+    {"id": "DAX-003", "tc": "TC-KPI-003", "query": "DAX-003_ed_monthly_fy2526.dax", "keys": ["month_key"]},
+    {"id": "DAX-004", "tc": "TC-KPI-004", "query": "DAX-004_rtt_month_end.dax", "keys": ["month_key"]},
+    {"id": "DAX-005", "tc": "TC-KPI-005", "query": "DAX-005_rtt_by_specialty.dax", "keys": ["specialty_code"]},
+    {"id": "DAX-006", "tc": "TC-KPI-006", "query": "DAX-006_admissions_fy_type.dax", "keys": ["financial_year", "admission_type"]},
+    {"id": "DAX-007", "tc": "TC-SEC-003", "query": "DAX-002_ed_by_site.dax", "keys": ["site_code"], "role": "Site Manager", "user": "ashby.gm@wexmoor.nhs.example"},
+    {"id": "DAX-008", "tc": "TC-KPI-007", "query": "DAX-008_discharges_fy.dax", "keys": ["financial_year"]},
+    {"id": "DAX-009", "tc": "TC-KPI-008", "query": "DAX-009_ed_prior_year.dax", "keys": ["month_key"]},
+    {"id": "DAX-010", "tc": "TC-SEC-004", "query": "DAX-002_ed_by_site.dax", "keys": ["site_code"], "role": "Site Manager", "user": "not.mapped@wexmoor.nhs.example"}
+  ]
+}

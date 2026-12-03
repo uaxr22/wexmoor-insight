@@ -1,0 +1,8 @@
+// DAX-002  ED attendances and 4-hour performance by site (TC-KPI-002); reused for RLS DAX-007/010
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_site[site_code],
+    "ED Attendances", [ED Attendances],
+    "ED % Within 4 Hours", [ED % Within 4 Hours]
+)
+ORDER BY dim_site[site_code]

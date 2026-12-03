@@ -1,0 +1,8 @@
+// DAX-006  Admissions by financial year and admission type (TC-KPI-006)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_date[financial_year],
+    fact_admission[admission_type],
+    "Admissions", [Admissions]
+)
+ORDER BY dim_date[financial_year], fact_admission[admission_type]

@@ -1,0 +1,15 @@
+// DAX-001  Headline KPIs - grand total, no filters (TC-KPI-001)
+EVALUATE
+ROW (
+    "ED Attendances", [ED Attendances],
+    "ED % Within 4 Hours", [ED % Within 4 Hours],
+    "ED 12 Hour Waits", [ED 12 Hour Waits],
+    "RTT Waiting List", [RTT Waiting List],
+    "RTT Waiting 18+ Weeks", [RTT Waiting 18+ Weeks],
+    "RTT 52+ Week Waiters", [RTT 52+ Week Waiters],
+    "RTT Clock Stops", [RTT Clock Stops],
+    "Admissions", [Admissions],
+    "Discharges", [Discharges],
+    "Average LOS (Days)", [Average LOS (Days)],
+    "30-Day Readmission Rate", [30-Day Readmission Rate]
+)

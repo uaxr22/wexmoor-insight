@@ -1,0 +1,12 @@
+requirement_id,description,category,test_cases
+BR-01,"ED 4-hour performance, 12-hour waits and time in department reported by site and month",Business,TC-TRN-001; TC-TRN-002; TC-TRN-003; TC-TRN-008; TC-DW-006; TC-MOD-004; TC-KPI-001; TC-KPI-002; TC-KPI-003; TC-KPI-008; TC-RPT-001; TC-RPT-002; TC-RPT-004; TC-RPT-005; TC-E2E-004
+BR-02,"RTT waiting list, 18-week and 52-week waits reported at month end and by specialty",Business,TC-TRN-004; TC-TRN-008; TC-DW-006; TC-KPI-001; TC-KPI-004; TC-KPI-005; TC-RPT-001; TC-RPT-002; TC-RPT-004; TC-RPT-005; TC-E2E-004
+BR-03,"Inpatient admissions, discharges, length of stay and 30-day readmissions reported",Business,TC-TRN-005; TC-TRN-006; TC-TRN-007; TC-TRN-008; TC-DW-006; TC-KPI-001; TC-KPI-006; TC-KPI-007; TC-RPT-001; TC-RPT-002; TC-RPT-004; TC-RPT-005; TC-E2E-004
+BR-04,Data quality and load reconciliation visible to users (assurance page),Business,TC-ETL-001; TC-ETL-003; TC-ETL-008; TC-DQ-004; TC-RPT-001; TC-RPT-002; TC-RPT-007
+BR-05,Site managers see only their own sites (row-level security),Security,TC-SEC-001; TC-SEC-002; TC-SEC-003; TC-SEC-004; TC-SEC-005; TC-E2E-004
+BR-06,No direct patient identifiers in the reporting layer (IG / data minimisation),IG,TC-IG-001
+BR-07,Historic activity reported against patient attributes valid at the time (SCD2),Business,TC-DW-003; TC-DW-004; TC-DW-005
+BR-08,"Source data validated, cleansed and reconciled end to end (source -> DW -> Power BI)",Data,TC-SRC-001; TC-SRC-002; TC-SRC-003; TC-ETL-001; TC-ETL-002; TC-ETL-003; TC-ETL-004; TC-ETL-005; TC-ETL-006; TC-ETL-007; TC-DW-001; TC-DW-002; TC-DQ-001; TC-DQ-002; TC-DQ-003; TC-MOD-001; TC-MOD-002; TC-MOD-005; TC-SIT-001; TC-SIT-002; TC-SIT-003; TC-SIT-004; TC-E2E-001
+NFR-01,Nightly ETL completes within SLA; report pages render within 5 seconds,Performance,TC-SIT-002; TC-PERF-001; TC-PERF-002
+NFR-02,"Dashboards usable and accessible (WCAG 2.2 AA principles, NHS digital service standards)",Usability,TC-RPT-003; TC-RPT-006
+NFR-03,Releases deployed via CI/CD with automated regression and sign-off evidence,Process,TC-MOD-003; TC-MOD-006; TC-KPI-009; TC-SIT-004; TC-E2E-002; TC-E2E-003

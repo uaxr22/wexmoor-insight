@@ -1,0 +1,5 @@
+batch_id,run_utc,extract_date,source_table,target_table,source_rows,duplicates_removed,rejected_rows,loaded_rows,status
+B20261203191441,2026-12-03 19:14:41,2026-10-31,pas_patients,dw.dim_patient,6915,15,22,6878,RECONCILED
+B20261203191441,2026-12-03 19:14:41,2026-10-31,eds_attendances,dw.fact_ed_attendance,70561,120,80,70361,RECONCILED
+B20261203191441,2026-12-03 19:14:41,2026-10-31,pas_referrals,dw.fact_referral,24612,20,50,24542,RECONCILED
+B20261203191441,2026-12-03 19:14:41,2026-10-31,pas_admissions,dw.fact_admission,30566,15,35,30516,RECONCILED

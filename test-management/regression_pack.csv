@@ -1,0 +1,63 @@
+test_case_id,title,automation,smoke,how_to_run
+TC-SRC-001,Source extracts present with agreed schema,Automated,Y,pytest -m regression
+TC-SRC-002,Landing row counts equal source file row counts,Automated,N,pytest -m regression
+TC-ETL-001,Control table: source = duplicates + rejected + loaded,Automated,Y,pytest -m regression
+TC-ETL-002,Control counts equal independent oracle counts,Automated,N,pytest -m regression
+TC-ETL-003,Reject rules quarantine the right rows with the right rule id,Automated,N,pytest -m regression
+TC-ETL-004,Exact duplicates removed; no duplicate business keys,Automated,N,pytest -m regression
+TC-ETL-005,Site codes cleansed (trim / upper case),Automated,N,pytest -m regression
+TC-ETL-006,Unmatched codes default to Unknown member (-1),Automated,N,pytest -m regression
+TC-ETL-007,ETL re-run is idempotent,Automated,N,pytest -m regression
+TC-TRN-001,ED 4-hour flag incl. 240/241 minute boundary,Automated,N,pytest -m regression
+TC-TRN-002,ED 12-hour wait flag (> 720 minutes),Automated,N,pytest -m regression
+TC-TRN-003,Minutes in department derivation,Automated,N,pytest -m regression
+TC-TRN-004,RTT days waited and open status,Automated,N,pytest -m regression
+TC-TRN-005,Admission type from method code,Automated,N,pytest -m regression
+TC-TRN-006,Length of stay (midnights),Automated,N,pytest -m regression
+TC-TRN-007,30-day emergency readmission flag (row level),Automated,N,pytest -m regression
+TC-TRN-008,NHS financial year / quarter derivation,Automated,N,pytest -m regression
+TC-DW-001,"Surrogate keys unique, not null; Unknown members exist",Automated,N,pytest -m regression
+TC-DW-002,Referential integrity of all fact foreign keys,Automated,Y,pytest -m regression
+TC-DW-003,SCD2: exactly one current row per patient,Automated,N,pytest -m regression
+TC-DW-004,SCD2: no overlapping or gapped validity windows,Automated,N,pytest -m regression
+TC-DW-005,Facts join to the patient version valid on the event date,Automated,N,pytest -m regression
+TC-DW-006,Date dimension contiguous and covers all fact dates,Automated,N,pytest -m regression
+TC-DQ-001,No logically impossible records in the warehouse,Automated,Y,pytest -m regression
+TC-DQ-002,No activity dated after the extract date,Automated,Y,pytest -m regression
+TC-DQ-003,Mandatory fact columns populated,Automated,N,pytest -m regression
+TC-DQ-004,DQ rule summary agrees with quarantine table,Automated,N,pytest -m regression
+TC-IG-001,No direct identifiers in exports or model,Automated,Y,pytest -m regression
+TC-SEC-001,RLS roles defined correctly,Automated,N,pytest -m regression
+TC-SEC-002,RLS: site manager sees only mapped sites,Automated,N,pytest -m regression
+TC-SEC-003,RLS in Power BI Service via impersonation,Automated (CD),N,CD pipeline
+TC-SEC-004,RLS: unmapped user sees no site data,Automated,N,pytest -m regression
+TC-SEC-005,'View as role' check in Power BI Service,Manual,N,Manual script
+TC-MOD-001,Tables load via single import partition with typed columns,Automated,N,pytest -m regression
+TC-MOD-002,Star schema relationships valid and single-direction,Automated,N,pytest -m regression
+TC-MOD-003,"Measures documented, formatted; DAX references resolve",Automated,N,pytest -m regression
+TC-MOD-004,Date table marked; auto date/time off; sort-by valid,Automated,N,pytest -m regression
+TC-MOD-005,ETL export to model contract,Automated,N,pytest -m regression
+TC-MOD-006,Best Practice Analyzer rules pass,Automated (CD),N,CD pipeline
+TC-KPI-001,Headline KPIs (DAX-001),Automated,Y,pytest -m regression
+TC-KPI-002,ED by site (DAX-002),Automated,N,pytest -m regression
+TC-KPI-003,ED monthly FY 2025/26 (DAX-003),Automated,N,pytest -m regression
+TC-KPI-004,RTT month-end waiting list (DAX-004),Automated,N,pytest -m regression
+TC-KPI-005,RTT by specialty incl. Unknown (DAX-005),Automated,N,pytest -m regression
+TC-KPI-006,Admissions by FY and type (DAX-006),Automated,N,pytest -m regression
+TC-KPI-007,"Discharges, readmission rate, LOS by discharge FY (DAX-008)",Automated,N,pytest -m regression
+TC-KPI-008,Time intelligence: prior year (DAX-009),Automated,N,pytest -m regression
+TC-KPI-009,KPI baseline unchanged vs approved release,Automated,N,pytest -m regression
+TC-SIT-001,Warehouse to Power BI export reconciliation,Automated,Y,pytest -m regression
+TC-SIT-002,Dataset refresh in Power BI Service succeeds,Automated (CD),Y,CD pipeline
+TC-SIT-003,Service KPIs equal SQL warehouse KPIs,Automated (CD),N,CD pipeline
+TC-SIT-004,"Deployment parameterisation valid for DEV, TEST and PROD",Automated,N,pytest -m regression
+TC-RPT-001,Every visual binds to an existing model field,Automated,Y,pytest -m regression
+TC-RPT-002,Agreed pages present in order,Automated,N,pytest -m regression
+TC-RPT-003,"Visuals titled, on canvas, not overlapping; slicers present",Automated,N,pytest -m regression
+TC-RPT-004,Card values on each page match the SQL KPI snapshot,Manual,N,Manual script
+TC-RPT-005,Slicers and cross-filtering behave correctly,Manual,N,Manual script
+TC-RPT-007,"Data-as-at, refresh time and DQ page reflect latest batch",Manual,N,Manual script
+TC-E2E-001,Fresh pipeline: raw source to Power BI KPIs,Automated,Y,pytest -m regression
+TC-E2E-002,Injected defects are detected (tests the tests),Automated,N,pytest -m regression
+TC-E2E-003,Post-deployment E2E in Service (refresh + DAX pack + RLS),Automated (CD),N,CD pipeline
+TC-PERF-001,ETL completes within SLA,Automated,N,pytest -m regression

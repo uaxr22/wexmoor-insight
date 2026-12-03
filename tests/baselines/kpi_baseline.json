@@ -1,0 +1,18 @@
+{
+  "approved_release": "v1.0.0",
+  "approved_by": "Test Lead (fictitious)",
+  "approved_on": "2026-12-03",
+  "kpis": {
+    "ED Attendances": 70361,
+    "ED % Within 4 Hours": 0.7581614815025369,
+    "ED 12 Hour Waits": 335,
+    "RTT Waiting List": 2046,
+    "RTT Waiting 18+ Weeks": 460,
+    "RTT 52+ Week Waiters": 61,
+    "RTT Clock Stops": 22496,
+    "Admissions": 30516,
+    "Discharges": 30375,
+    "Average LOS (Days)": 3.318320987654321,
+    "30-Day Readmission Rate": 0.10883950617283951
+  }
+}

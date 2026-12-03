@@ -1,0 +1,92 @@
+# Continuous Delivery - DEV -> TEST -> PROD with quality gates.
+# GitHub Environments 'test' and 'production' carry required reviewers:
+#   test       -> Test Lead approval to start SIT in the service
+#   production -> formal sign-off (test certificate) by Product Owner + Information Asset Owner
+name: CD - deploy Power BI
+
+on:
+  workflow_run:
+    workflows: ["CI - build & test"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+  PBI_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  PBI_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  PBI_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+
+jobs:
+  deploy-dev:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: dev
+    outputs:
+      dataset_id: ${{ steps.deploy.outputs.dataset_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - id: deploy
+        name: Deploy + refresh (TC-SIT-002)
+        run: python deploy/deploy.py --environment DEV --workspace-id ${{ vars.PBI_WORKSPACE_DEV }} --refresh
+      - name: DAX regression pack in service (TC-E2E-003, TC-SEC-003, TC-SIT-003)
+        env:
+          PBI_WORKSPACE_ID: ${{ vars.PBI_WORKSPACE_DEV }}
+          PBI_DATASET_ID: ${{ steps.deploy.outputs.dataset_id }}
+        run: python tools/run_dax_tests.py --junit reports/dax-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: dax-evidence-dev, path: reports/ }
+
+  deploy-test:
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment: test            # manual approval gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - id: deploy
+        run: python deploy/deploy.py --environment TEST --workspace-id ${{ vars.PBI_WORKSPACE_TEST }} --refresh
+      - name: DAX regression pack in TEST
+        env:
+          PBI_WORKSPACE_ID: ${{ vars.PBI_WORKSPACE_TEST }}
+          PBI_DATASET_ID: ${{ steps.deploy.outputs.dataset_id }}
+        run: python tools/run_dax_tests.py --junit reports/dax-junit.xml
+      - name: Local suite + evidence incl. service results
+        if: always()
+        env:
+          TEST_ENVIRONMENT: "TEST workspace (Power BI Service) + CI"
+        run: |
+          make build
+          pytest --junitxml=reports/junit.xml || true
+          python tools/build_evidence_report.py --junit reports/junit.xml --junit reports/dax-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-certificate-evidence, path: reports/, retention-days: 365 }
+
+  deploy-prod:
+    needs: deploy-test
+    runs-on: ubuntu-latest
+    environment: production      # sign-off gate: approvers review the test certificate artefact
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - id: deploy
+        run: python deploy/deploy.py --environment PROD --workspace-id ${{ vars.PBI_WORKSPACE_PROD }} --refresh
+      - name: Production smoke test
+        env:
+          PBI_WORKSPACE_ID: ${{ vars.PBI_WORKSPACE_PROD }}
+          PBI_DATASET_ID: ${{ steps.deploy.outputs.dataset_id }}
+        run: python tools/run_dax_tests.py --smoke

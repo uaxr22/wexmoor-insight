@@ -1,0 +1,16 @@
+# 6. Defect and data quality issue log
+
+Severity levels: **Critical** means wrong figures or an IG breach in production. **High** means a KPI is wrong in some contexts. **Medium** means a workaround exists or the issue is limited. **Low** means cosmetic, or limited to the environment or test data.
+
+| ID | Title | Layer | Severity | Found by | Root cause | Resolution | Status |
+|---|---|---|---|---|---|---|---|
+| DEF-001 | Test harness could not query the warehouse: "Ambiguous reference to catalog or schema dw" | Test environment | Low | All suites errored at fixture set-up | Temp database file was named `dw.duckdb`, so its catalog name clashed with schema `dw` | Renamed the file to `wexmoor_dw.duckdb` | Closed |
+| DEF-002 | Synthetic ED waits produced unrealistic 4-hour performance (60.7%) | Test data | Low | Profiling of the first load | Wait-time distribution parameters were too high | Re-tuned to about 76% overall, so trend and target tests are meaningful | Closed |
+| DEF-003 | **[Discharges] and [RTT Clock Stops] over-count when no date filter is applied** | Semantic model (DAX) | **High** | DAX-001 oracle comparison during test design | `USERELATIONSHIP` on a nullable key only filters when `dim_date` is filtered. At the grand total, undischarged spells and open pathways were counted. Discharges showed 30,516 instead of 30,375; Clock Stops showed 24,542 instead of 22,496 | Added `is_discharged = 1` and `is_open = 0` filters to the measures. Retested with DAX-001 and DAX-008 | Closed: retest passed |
+| DEF-004 | 22 PAS patient records fail the NHS number modulus-11 check | Source (PAS) | Medium | TC-ETL-003 (PAT-01) | Data entry or migration errors in PAS | Rows quarantined. Their 229 ED attendances are reported against the Unknown patient so activity totals stay complete. Raised with the PAS system owner | Open: with source owner |
+| DEF-005 | 70 ED attendances have missing departure or departure before arrival; 10 are future-dated | Source (EDS) | Medium | TC-ETL-003 (ED-01/02/03) | EDS validation gaps | Quarantined and visible on the DQ page. Raised with the EDS supplier. Monitored per batch | Open: with source owner |
+| DEF-006 | 30-day readmission rate understated for the most recent 30 days of discharges | Report design | Medium | Exploratory analysis of TC-KPI-007 results | The follow-up window has not elapsed (6.2% for discharges after 01/10/2026 vs 11.1% otherwise) | Recommendation: exclude discharges in the last 30 days from the measure, or annotate the visual. Product Owner to decide | Open: change request |
+| DEF-007 | RTT data is not restricted by site RLS | Security design | Medium | TC-SEC-002 review | Referral extract carries no site, so RTT is trust-level | Accepted as designed, pending IAO confirmation. Documented in the model description | Open: awaiting IAO sign-off |
+| DEF-008 | Unknown site code `WX99` on 15 ED attendances | Reference data | Low | TC-ETL-006 (ED-W2) | Site not in reference data | Reported against the Unknown site and visible on the DQ page. Reference data owner to confirm the code | Open |
+
+**Summary:** 8 logged. 3 closed (including one High DAX defect, fixed and retested). 5 open: none Critical or High, 4 Medium, 1 Low. All open items have an owner and a workaround, and the source DQ issues are visible to users on the DQ page.

@@ -1,0 +1,7 @@
+// DAX-004  RTT waiting list at each month end (snapshot logic, REMOVEFILTERS, as-at capping) (TC-KPI-004)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_date[month_key],
+    "RTT Waiting List", [RTT Waiting List]
+)
+ORDER BY dim_date[month_key]

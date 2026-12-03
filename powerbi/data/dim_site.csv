@@ -1,0 +1,5 @@
+site_key,site_code,site_name,locality,has_ed
+-1,UNK,Unknown,Unknown,0
+1,WX01,Wexmoor General Hospital,Wexmoor,1
+2,WX02,Ashby Vale Hospital,Ashby,1
+3,WX03,Northfield Community Hospital,Northfield,0

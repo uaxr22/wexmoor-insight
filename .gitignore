@@ -1,0 +1,7 @@
+data/warehouse/*.duckdb
+reports/
+__pycache__/
+*.pyc
+.venv/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

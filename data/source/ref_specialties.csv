@@ -1,0 +1,13 @@
+specialty_code,specialty_name,division
+100,General Surgery,Surgery
+101,Urology,Surgery
+110,Trauma and Orthopaedics,Surgery
+120,Ear Nose and Throat,Surgery
+130,Ophthalmology,Surgery
+300,General Internal Medicine,Medicine
+301,Gastroenterology,Medicine
+320,Cardiology,Medicine
+330,Dermatology,Medicine
+340,Respiratory Medicine,Medicine
+400,Neurology,Medicine
+502,Gynaecology,Women and Children

@@ -1,0 +1,35 @@
+{
+  "id": "DAX-006",
+  "rows": [
+    {
+      "financial_year": "2024/25",
+      "admission_type": "Elective",
+      "Admissions": 3343
+    },
+    {
+      "financial_year": "2024/25",
+      "admission_type": "Emergency",
+      "Admissions": 2964
+    },
+    {
+      "financial_year": "2025/26",
+      "admission_type": "Elective",
+      "Admissions": 8112
+    },
+    {
+      "financial_year": "2025/26",
+      "admission_type": "Emergency",
+      "Admissions": 7088
+    },
+    {
+      "financial_year": "2026/27",
+      "admission_type": "Elective",
+      "Admissions": 4716
+    },
+    {
+      "financial_year": "2026/27",
+      "admission_type": "Emergency",
+      "Admissions": 4293
+    }
+  ]
+}

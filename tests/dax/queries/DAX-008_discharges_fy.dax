@@ -1,0 +1,9 @@
+// DAX-008  Discharges, 30-day readmission rate and LOS by discharge financial year - USERELATIONSHIP (TC-KPI-007)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_date[financial_year],
+    "Discharges", [Discharges],
+    "30-Day Readmission Rate", [30-Day Readmission Rate],
+    "Average LOS (Days)", [Average LOS (Days)]
+)
+ORDER BY dim_date[financial_year]

@@ -1,0 +1,42 @@
+{
+  "pas_patients": {
+    "source_rows": 6915,
+    "distinct_patients": 6000,
+    "scd_change_rows": 900,
+    "invalid_nhs_number_rows": 22,
+    "invalid_nhs_number_patients": 20,
+    "null_dob_rows": 10,
+    "exact_duplicate_rows": 15
+  },
+  "eds_attendances": {
+    "source_rows": 70561,
+    "exact_duplicate_rows": 120,
+    "departure_before_arrival": 40,
+    "missing_departure": 30,
+    "future_arrival": 10,
+    "dirty_site_code": 25,
+    "unknown_site": 15,
+    "unknown_patient": 50,
+    "boundary_240": 40,
+    "boundary_241": 40
+  },
+  "pas_referrals": {
+    "source_rows": 24612,
+    "exact_duplicate_rows": 20,
+    "clock_stop_before_referral": 30,
+    "future_referral": 20,
+    "unknown_specialty": 25
+  },
+  "pas_admissions": {
+    "source_rows": 30566,
+    "exact_duplicate_rows": 15,
+    "discharge_before_admission": 25,
+    "invalid_admission_method": 10,
+    "seeded_readmissions": 874
+  },
+  "_meta": {
+    "seed": 20261031,
+    "extract_date": "2026-10-31",
+    "generated_utc": "deterministic"
+  }
+}

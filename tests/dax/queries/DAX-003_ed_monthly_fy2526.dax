@@ -1,0 +1,9 @@
+// DAX-003  ED monthly trend for financial year 2025/26 (TC-KPI-003)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_date[month_key],
+    TREATAS ( { "2025/26" }, dim_date[financial_year] ),
+    "ED Attendances", [ED Attendances],
+    "ED % Within 4 Hours", [ED % Within 4 Hours]
+)
+ORDER BY dim_date[month_key]

@@ -1,0 +1,20 @@
+{
+  "id": "DAX-002",
+  "rows": [
+    {
+      "site_code": "UNK",
+      "ED Attendances": 15,
+      "ED % Within 4 Hours": 0.6666666666666666
+    },
+    {
+      "site_code": "WX01",
+      "ED Attendances": 44473,
+      "ED % Within 4 Hours": 0.7578980505025521
+    },
+    {
+      "site_code": "WX02",
+      "ED Attendances": 25873,
+      "ED % Within 4 Hours": 0.7586673366057279
+    }
+  ]
+}

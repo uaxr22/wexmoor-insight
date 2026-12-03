@@ -1,0 +1,563 @@
+{
+  "config": "{\"version\": \"5.59\", \"themeCollection\": {}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useStylableVisualContainerHeader\": true, \"exportDataMode\": 1}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "name": "ReportSection01overview",
+      "displayName": "Executive Overview",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 0,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 1000,
+          "width": 760,
+          "height": 50,
+          "config": "{\"name\":\"23b89b194bf75cd2b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":1000,\"width\":760,\"height\":50}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Wexmoor Insight Portal - Executive Overview\",\"textStyle\":{\"fontSize\":\"20pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1060,
+          "y": 10,
+          "z": 2000,
+          "width": 200,
+          "height": 60,
+          "config": "{\"name\":\"0437b1ad46bb5e338\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1060,\"y\":10,\"z\":2000,\"width\":200,\"height\":60}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"etl_control.Data As At Date\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"etl_control\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Data As At Date\"},\"Name\":\"etl_control.Data As At Date\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Data as at'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 3000,
+          "width": 220,
+          "height": 70,
+          "config": "{\"name\":\"3d2af84a35e65c96a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":70,\"z\":3000,\"width\":220,\"height\":70}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_site.site_name\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_site\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"site_name\"},\"Name\":\"dim_site.site_name\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Site'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 250,
+          "y": 70,
+          "z": 4000,
+          "width": 220,
+          "height": 70,
+          "config": "{\"name\":\"e87ca2fea80453349\",\"layouts\":[{\"id\":0,\"position\":{\"x\":250,\"y\":70,\"z\":4000,\"width\":220,\"height\":70}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_date.financial_year\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_date\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"financial_year\"},\"Name\":\"dim_date.financial_year\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Financial year'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 155,
+          "z": 5000,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\":\"8e37457169d6540e8\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":155,\"z\":5000,\"width\":200,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_ed_attendance.ED Attendances\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ED Attendances\"},\"Name\":\"fact_ed_attendance.ED Attendances\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'ED attendances'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 227,
+          "y": 155,
+          "z": 6000,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\":\"1c4098142c2a5c5ea\",\"layouts\":[{\"id\":0,\"position\":{\"x\":227,\"y\":155,\"z\":6000,\"width\":200,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_ed_attendance.ED % Within 4 Hours\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ED % Within 4 Hours\"},\"Name\":\"fact_ed_attendance.ED % Within 4 Hours\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'ED 4-hour performance'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 434,
+          "y": 155,
+          "z": 7000,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\":\"72cfae16af005018b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":434,\"y\":155,\"z\":7000,\"width\":200,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_referral.RTT Waiting List\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_referral\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"RTT Waiting List\"},\"Name\":\"fact_referral.RTT Waiting List\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'RTT waiting list'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 641,
+          "y": 155,
+          "z": 8000,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\":\"8af40b5d128e52189\",\"layouts\":[{\"id\":0,\"position\":{\"x\":641,\"y\":155,\"z\":8000,\"width\":200,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_referral.RTT 52+ Week Waiters\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_referral\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"RTT 52+ Week Waiters\"},\"Name\":\"fact_referral.RTT 52+ Week Waiters\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'52+ week waiters'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 848,
+          "y": 155,
+          "z": 9000,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\":\"c883b100a4e85494b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":848,\"y\":155,\"z\":9000,\"width\":200,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_admission.Admissions\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_admission\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Admissions\"},\"Name\":\"fact_admission.Admissions\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Admissions'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1055,
+          "y": 155,
+          "z": 10000,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\":\"2ba481c35e77529f9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1055,\"y\":155,\"z\":10000,\"width\":200,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_admission.30-Day Readmission Rate\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_admission\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"30-Day Readmission Rate\"},\"Name\":\"fact_admission.30-Day Readmission Rate\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'30-day readmissions'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 280,
+          "z": 11000,
+          "width": 615,
+          "height": 420,
+          "config": "{\"name\":\"b6fa3b1154895cf3a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":280,\"z\":11000,\"width\":615,\"height\":420}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dim_date.month_start\",\"active\":true}],\"Y\":[{\"queryRef\":\"fact_ed_attendance.ED % Within 4 Hours\"},{\"queryRef\":\"fact_ed_attendance.ED 4hr Local Target\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_date\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_start\"},\"Name\":\"dim_date.month_start\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"ED % Within 4 Hours\"},\"Name\":\"fact_ed_attendance.ED % Within 4 Hours\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"ED 4hr Local Target\"},\"Name\":\"fact_ed_attendance.ED 4hr Local Target\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_start\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'ED 4-hour performance vs local target'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645,
+          "y": 280,
+          "z": 12000,
+          "width": 615,
+          "height": 420,
+          "config": "{\"name\":\"deedf8ab00c151829\",\"layouts\":[{\"id\":0,\"position\":{\"x\":645,\"y\":280,\"z\":12000,\"width\":615,\"height\":420}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dim_date.month_start\",\"active\":true}],\"Y\":[{\"queryRef\":\"fact_referral.RTT Waiting List\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_date\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"fact_referral\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_start\"},\"Name\":\"dim_date.month_start\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"RTT Waiting List\"},\"Name\":\"fact_referral.RTT Waiting List\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_start\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'RTT waiting list (end of month)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection02ed",
+      "displayName": "ED Performance",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 1,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 1000,
+          "width": 760,
+          "height": 50,
+          "config": "{\"name\":\"72ed344eb8b75fca9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":1000,\"width\":760,\"height\":50}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Emergency Department Performance\",\"textStyle\":{\"fontSize\":\"20pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 820,
+          "y": 5,
+          "z": 2000,
+          "width": 220,
+          "height": 70,
+          "config": "{\"name\":\"05592fcc2adb5a31a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":820,\"y\":5,\"z\":2000,\"width\":220,\"height\":70}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_site.site_name\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_site\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"site_name\"},\"Name\":\"dim_site.site_name\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Site'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1050,
+          "y": 5,
+          "z": 3000,
+          "width": 220,
+          "height": 70,
+          "config": "{\"name\":\"eef90a08276959c38\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1050,\"y\":5,\"z\":3000,\"width\":220,\"height\":70}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_date.financial_year\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_date\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"financial_year\"},\"Name\":\"dim_date.financial_year\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Financial year'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 85,
+          "z": 4000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"2e5095a8a4255f8e8\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":85,\"z\":4000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_ed_attendance.ED Attendances\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ED Attendances\"},\"Name\":\"fact_ed_attendance.ED Attendances\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Attendances'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 227,
+          "y": 85,
+          "z": 5000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"f9237b1979c652ed9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":227,\"y\":85,\"z\":5000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_ed_attendance.ED % Within 4 Hours\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ED % Within 4 Hours\"},\"Name\":\"fact_ed_attendance.ED % Within 4 Hours\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'% within 4 hours'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 434,
+          "y": 85,
+          "z": 6000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"8a397aac30fc5f3e9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":434,\"y\":85,\"z\":6000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_ed_attendance.ED 4hr Variance to Target\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ED 4hr Variance to Target\"},\"Name\":\"fact_ed_attendance.ED 4hr Variance to Target\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Variance to target'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 641,
+          "y": 85,
+          "z": 7000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"85337fa2510a546b8\",\"layouts\":[{\"id\":0,\"position\":{\"x\":641,\"y\":85,\"z\":7000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_ed_attendance.ED 12 Hour Waits\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ED 12 Hour Waits\"},\"Name\":\"fact_ed_attendance.ED 12 Hour Waits\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'12-hour waits'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 848,
+          "y": 85,
+          "z": 8000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"d05370be191158068\",\"layouts\":[{\"id\":0,\"position\":{\"x\":848,\"y\":85,\"z\":8000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_ed_attendance.ED Median Minutes In Dept\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ED Median Minutes In Dept\"},\"Name\":\"fact_ed_attendance.ED Median Minutes In Dept\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Median minutes in dept'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1055,
+          "y": 85,
+          "z": 9000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"f25e46d748ba52258\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1055,\"y\":85,\"z\":9000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_ed_attendance.ED Attendances YoY %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"ED Attendances YoY %\"},\"Name\":\"fact_ed_attendance.ED Attendances YoY %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Attendances YoY'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 200,
+          "z": 10000,
+          "width": 615,
+          "height": 250,
+          "config": "{\"name\":\"b676f71d828b5dcf9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":200,\"z\":10000,\"width\":615,\"height\":250}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dim_date.month_year\",\"active\":true}],\"Y\":[{\"queryRef\":\"fact_ed_attendance.ED Attendances\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_date\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_year\"},\"Name\":\"dim_date.month_year\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"ED Attendances\"},\"Name\":\"fact_ed_attendance.ED Attendances\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_key\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Attendances by month'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645,
+          "y": 200,
+          "z": 11000,
+          "width": 615,
+          "height": 250,
+          "config": "{\"name\":\"cfd27df653835a78a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":645,\"y\":200,\"z\":11000,\"width\":615,\"height\":250}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dim_date.month_start\",\"active\":true}],\"Y\":[{\"queryRef\":\"fact_ed_attendance.ED % Within 4 Hours\"},{\"queryRef\":\"fact_ed_attendance.ED 4hr Local Target\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_date\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_start\"},\"Name\":\"dim_date.month_start\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"ED % Within 4 Hours\"},\"Name\":\"fact_ed_attendance.ED % Within 4 Hours\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"ED 4hr Local Target\"},\"Name\":\"fact_ed_attendance.ED 4hr Local Target\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_start\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'4-hour performance by month'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 465,
+          "z": 12000,
+          "width": 1240,
+          "height": 240,
+          "config": "{\"name\":\"dcab25300c5250ac9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":465,\"z\":12000,\"width\":1240,\"height\":240}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_site.site_name\"},{\"queryRef\":\"fact_ed_attendance.ED Attendances\"},{\"queryRef\":\"fact_ed_attendance.ED % Within 4 Hours\"},{\"queryRef\":\"fact_ed_attendance.ED 12 Hour Waits\"},{\"queryRef\":\"fact_ed_attendance.ED Median Minutes In Dept\"},{\"queryRef\":\"fact_ed_attendance.ED Admission Conversion %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_site\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"fact_ed_attendance\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"site_name\"},\"Name\":\"dim_site.site_name\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"ED Attendances\"},\"Name\":\"fact_ed_attendance.ED Attendances\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"ED % Within 4 Hours\"},\"Name\":\"fact_ed_attendance.ED % Within 4 Hours\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"ED 12 Hour Waits\"},\"Name\":\"fact_ed_attendance.ED 12 Hour Waits\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"ED Median Minutes In Dept\"},\"Name\":\"fact_ed_attendance.ED Median Minutes In Dept\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"ED Admission Conversion %\"},\"Name\":\"fact_ed_attendance.ED Admission Conversion %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Performance by site'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection03rtt",
+      "displayName": "RTT Waiting List",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 2,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 1000,
+          "width": 760,
+          "height": 50,
+          "config": "{\"name\":\"aae8ead45b5d544fa\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":1000,\"width\":760,\"height\":50}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Referral to Treatment (RTT) Waiting List\",\"textStyle\":{\"fontSize\":\"20pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 820,
+          "y": 5,
+          "z": 2000,
+          "width": 220,
+          "height": 70,
+          "config": "{\"name\":\"9e0b1476a247554e9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":820,\"y\":5,\"z\":2000,\"width\":220,\"height\":70}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_specialty.division\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_specialty\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"division\"},\"Name\":\"dim_specialty.division\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Division'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1050,
+          "y": 5,
+          "z": 3000,
+          "width": 220,
+          "height": 70,
+          "config": "{\"name\":\"363ef3a0ddad50849\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1050,\"y\":5,\"z\":3000,\"width\":220,\"height\":70}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_date.financial_year\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_date\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"financial_year\"},\"Name\":\"dim_date.financial_year\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Financial year'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 85,
+          "z": 4000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"6b60d23c041952dda\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":85,\"z\":4000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_referral.RTT Waiting List\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_referral\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"RTT Waiting List\"},\"Name\":\"fact_referral.RTT Waiting List\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Waiting list'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 227,
+          "y": 85,
+          "z": 5000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"ce7c66613a2d59298\",\"layouts\":[{\"id\":0,\"position\":{\"x\":227,\"y\":85,\"z\":5000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_referral.RTT % Within 18 Weeks\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_referral\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"RTT % Within 18 Weeks\"},\"Name\":\"fact_referral.RTT % Within 18 Weeks\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'% within 18 weeks'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 434,
+          "y": 85,
+          "z": 6000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"67641ec6a79d5629a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":434,\"y\":85,\"z\":6000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_referral.RTT Waiting 18+ Weeks\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_referral\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"RTT Waiting 18+ Weeks\"},\"Name\":\"fact_referral.RTT Waiting 18+ Weeks\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Waiting 18+ weeks'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 641,
+          "y": 85,
+          "z": 7000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"7cd63d776b1e5e8c8\",\"layouts\":[{\"id\":0,\"position\":{\"x\":641,\"y\":85,\"z\":7000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_referral.RTT 52+ Week Waiters\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_referral\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"RTT 52+ Week Waiters\"},\"Name\":\"fact_referral.RTT 52+ Week Waiters\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'52+ week waiters'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 848,
+          "y": 85,
+          "z": 8000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"860fcb7e98295e8f8\",\"layouts\":[{\"id\":0,\"position\":{\"x\":848,\"y\":85,\"z\":8000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_referral.RTT Clock Stops\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_referral\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"RTT Clock Stops\"},\"Name\":\"fact_referral.RTT Clock Stops\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Clock stops'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1055,
+          "y": 85,
+          "z": 9000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"544a495f0b7d5ea58\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1055,\"y\":85,\"z\":9000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_referral.RTT Median Weeks Waited (Completed)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_referral\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"RTT Median Weeks Waited (Completed)\"},\"Name\":\"fact_referral.RTT Median Weeks Waited (Completed)\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Median weeks (completed)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 200,
+          "z": 10000,
+          "width": 615,
+          "height": 505,
+          "config": "{\"name\":\"8238b2f1b7145c19b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":200,\"z\":10000,\"width\":615,\"height\":505}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dim_date.month_start\",\"active\":true}],\"Y\":[{\"queryRef\":\"fact_referral.RTT Waiting List\"},{\"queryRef\":\"fact_referral.RTT Waiting 18+ Weeks\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_date\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"fact_referral\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_start\"},\"Name\":\"dim_date.month_start\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"RTT Waiting List\"},\"Name\":\"fact_referral.RTT Waiting List\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"RTT Waiting 18+ Weeks\"},\"Name\":\"fact_referral.RTT Waiting 18+ Weeks\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_start\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Waiting list trend'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645,
+          "y": 200,
+          "z": 11000,
+          "width": 615,
+          "height": 505,
+          "config": "{\"name\":\"f6736e7817aa5d909\",\"layouts\":[{\"id\":0,\"position\":{\"x\":645,\"y\":200,\"z\":11000,\"width\":615,\"height\":505}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dim_specialty.specialty_name\",\"active\":true}],\"Y\":[{\"queryRef\":\"fact_referral.RTT Waiting List\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_specialty\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"fact_referral\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"specialty_name\"},\"Name\":\"dim_specialty.specialty_name\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"RTT Waiting List\"},\"Name\":\"fact_referral.RTT Waiting List\"}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Waiting list by specialty'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection04ip",
+      "displayName": "Inpatients",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 3,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 1000,
+          "width": 760,
+          "height": 50,
+          "config": "{\"name\":\"0a2be78bc7c652f38\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":1000,\"width\":760,\"height\":50}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Inpatient Activity\",\"textStyle\":{\"fontSize\":\"20pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 820,
+          "y": 5,
+          "z": 2000,
+          "width": 220,
+          "height": 70,
+          "config": "{\"name\":\"02da9abe7ef15ff0a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":820,\"y\":5,\"z\":2000,\"width\":220,\"height\":70}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_site.site_name\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_site\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"site_name\"},\"Name\":\"dim_site.site_name\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Site'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1050,
+          "y": 5,
+          "z": 3000,
+          "width": 220,
+          "height": 70,
+          "config": "{\"name\":\"182e4899addc54558\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1050,\"y\":5,\"z\":3000,\"width\":220,\"height\":70}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_date.financial_year\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_date\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"financial_year\"},\"Name\":\"dim_date.financial_year\"}]},\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Financial year'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 85,
+          "z": 4000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"1352da0fd63d5a60a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":85,\"z\":4000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_admission.Admissions\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_admission\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Admissions\"},\"Name\":\"fact_admission.Admissions\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Admissions'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 227,
+          "y": 85,
+          "z": 5000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"e8d27dcdfd3d5ca09\",\"layouts\":[{\"id\":0,\"position\":{\"x\":227,\"y\":85,\"z\":5000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_admission.Emergency Admissions\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_admission\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Emergency Admissions\"},\"Name\":\"fact_admission.Emergency Admissions\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Emergency'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 434,
+          "y": 85,
+          "z": 6000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"135a3d704b6858b68\",\"layouts\":[{\"id\":0,\"position\":{\"x\":434,\"y\":85,\"z\":6000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_admission.Elective Admissions\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_admission\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Elective Admissions\"},\"Name\":\"fact_admission.Elective Admissions\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Elective'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 641,
+          "y": 85,
+          "z": 7000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"ccf8dc4873e35cd08\",\"layouts\":[{\"id\":0,\"position\":{\"x\":641,\"y\":85,\"z\":7000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_admission.Discharges\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_admission\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Discharges\"},\"Name\":\"fact_admission.Discharges\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Discharges'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 848,
+          "y": 85,
+          "z": 8000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"0dc55409b3985c57b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":848,\"y\":85,\"z\":8000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_admission.Average LOS (Days)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_admission\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Average LOS (Days)\"},\"Name\":\"fact_admission.Average LOS (Days)\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Average LOS (days)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1055,
+          "y": 85,
+          "z": 9000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"ac3ab83b2d7a5eceb\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1055,\"y\":85,\"z\":9000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fact_admission.30-Day Readmission Rate\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"fact_admission\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"30-Day Readmission Rate\"},\"Name\":\"fact_admission.30-Day Readmission Rate\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'30-day readmissions'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 200,
+          "z": 10000,
+          "width": 1240,
+          "height": 250,
+          "config": "{\"name\":\"b01ca7f06cc15ee28\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":200,\"z\":10000,\"width\":1240,\"height\":250}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dim_date.month_year\",\"active\":true}],\"Y\":[{\"queryRef\":\"fact_admission.Emergency Admissions\"},{\"queryRef\":\"fact_admission.Elective Admissions\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_date\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"fact_admission\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_year\"},\"Name\":\"dim_date.month_year\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Emergency Admissions\"},\"Name\":\"fact_admission.Emergency Admissions\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Elective Admissions\"},\"Name\":\"fact_admission.Elective Admissions\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"month_key\"}}}]},\"drillFilterOtherVisuals\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Admissions by month and type'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 465,
+          "z": 11000,
+          "width": 1240,
+          "height": 240,
+          "config": "{\"name\":\"8fe62c3b22b2525e8\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":465,\"z\":11000,\"width\":1240,\"height\":240}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"dim_specialty.specialty_name\"},{\"queryRef\":\"fact_admission.Admissions\"},{\"queryRef\":\"fact_admission.Average LOS (Days)\"},{\"queryRef\":\"fact_admission.30-Day Readmission Rate\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dim_specialty\",\"Type\":0},{\"Name\":\"t1\",\"Entity\":\"fact_admission\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"specialty_name\"},\"Name\":\"dim_specialty.specialty_name\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Admissions\"},\"Name\":\"fact_admission.Admissions\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"Average LOS (Days)\"},\"Name\":\"fact_admission.Average LOS (Days)\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t1\"}},\"Property\":\"30-Day Readmission Rate\"},\"Name\":\"fact_admission.30-Day Readmission Rate\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'By specialty'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection05dq",
+      "displayName": "Data Quality & Assurance",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 4,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 1000,
+          "width": 760,
+          "height": 50,
+          "config": "{\"name\":\"9ec635e061b255f79\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":1000,\"width\":760,\"height\":50}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Data Quality & Assurance\",\"textStyle\":{\"fontSize\":\"20pt\",\"fontWeight\":\"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 2000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"bf629f2fc676545a9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":70,\"z\":2000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"etl_control.Last Refresh (UTC)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"etl_control\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Last Refresh (UTC)\"},\"Name\":\"etl_control.Last Refresh (UTC)\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Last refresh (UTC)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 227,
+          "y": 70,
+          "z": 3000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"6ba22f3703615633a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":227,\"y\":70,\"z\":3000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"etl_control.Data As At Date\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"etl_control\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Data As At Date\"},\"Name\":\"etl_control.Data As At Date\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Data as at'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 434,
+          "y": 70,
+          "z": 4000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"e521e719112052279\",\"layouts\":[{\"id\":0,\"position\":{\"x\":434,\"y\":70,\"z\":4000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"etl_control.Tables Reconciled\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"etl_control\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Tables Reconciled\"},\"Name\":\"etl_control.Tables Reconciled\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Tables reconciled (of 4)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 641,
+          "y": 70,
+          "z": 5000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"68a5fc6759a25571a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":641,\"y\":70,\"z\":5000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"etl_control.Load Completeness %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"etl_control\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Load Completeness %\"},\"Name\":\"etl_control.Load Completeness %\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Load completeness'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 848,
+          "y": 70,
+          "z": 6000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"2e3406bb41a45069b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":848,\"y\":70,\"z\":6000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"etl_control.Rejected Rows\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"etl_control\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Rejected Rows\"},\"Name\":\"etl_control.Rejected Rows\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Rows quarantined'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1055,
+          "y": 70,
+          "z": 7000,
+          "width": 200,
+          "height": 100,
+          "config": "{\"name\":\"3957c19f40ca57eaa\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1055,\"y\":70,\"z\":7000,\"width\":200,\"height\":100}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"etl_control.Duplicates Removed\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"etl_control\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"Duplicates Removed\"},\"Name\":\"etl_control.Duplicates Removed\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Duplicates removed'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 185,
+          "z": 8000,
+          "width": 1240,
+          "height": 200,
+          "config": "{\"name\":\"ba73b707d4d35156a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":185,\"z\":8000,\"width\":1240,\"height\":200}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"etl_control.source_table\"},{\"queryRef\":\"etl_control.target_table\"},{\"queryRef\":\"etl_control.source_rows\"},{\"queryRef\":\"etl_control.duplicates_removed\"},{\"queryRef\":\"etl_control.rejected_rows\"},{\"queryRef\":\"etl_control.loaded_rows\"},{\"queryRef\":\"etl_control.status\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"etl_control\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"source_table\"},\"Name\":\"etl_control.source_table\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"target_table\"},\"Name\":\"etl_control.target_table\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"source_rows\"},\"Name\":\"etl_control.source_rows\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"duplicates_removed\"},\"Name\":\"etl_control.duplicates_removed\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"rejected_rows\"},\"Name\":\"etl_control.rejected_rows\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"loaded_rows\"},\"Name\":\"etl_control.loaded_rows\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"status\"},\"Name\":\"etl_control.status\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'ETL row-count reconciliation'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 395,
+          "z": 9000,
+          "width": 1240,
+          "height": 310,
+          "config": "{\"name\":\"b3c81d84d85d54278\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":395,\"z\":9000,\"width\":1240,\"height\":310}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"dq_rule_summary.rule_id\"},{\"queryRef\":\"dq_rule_summary.source_table\"},{\"queryRef\":\"dq_rule_summary.rule_description\"},{\"queryRef\":\"dq_rule_summary.action\"},{\"queryRef\":\"dq_rule_summary.DQ Affected Rows\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"t0\",\"Entity\":\"dq_rule_summary\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"rule_id\"},\"Name\":\"dq_rule_summary.rule_id\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"source_table\"},\"Name\":\"dq_rule_summary.source_table\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"rule_description\"},\"Name\":\"dq_rule_summary.rule_description\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"action\"},\"Name\":\"dq_rule_summary.action\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"t0\"}},\"Property\":\"DQ Affected Rows\"},\"Name\":\"dq_rule_summary.DQ Affected Rows\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Data quality rule outcomes'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ],
+  "filters": "[]"
+}

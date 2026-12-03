@@ -1,0 +1,65 @@
+{
+  "id": "DAX-009",
+  "rows": [
+    {
+      "month_key": 202504,
+      "ED Attendances": 2784,
+      "ED Attendances PY": null
+    },
+    {
+      "month_key": 202505,
+      "ED Attendances": 2969,
+      "ED Attendances PY": null
+    },
+    {
+      "month_key": 202506,
+      "ED Attendances": 2780,
+      "ED Attendances PY": null
+    },
+    {
+      "month_key": 202507,
+      "ED Attendances": 2814,
+      "ED Attendances PY": null
+    },
+    {
+      "month_key": 202508,
+      "ED Attendances": 2866,
+      "ED Attendances PY": null
+    },
+    {
+      "month_key": 202509,
+      "ED Attendances": 2844,
+      "ED Attendances PY": null
+    },
+    {
+      "month_key": 202510,
+      "ED Attendances": 2898,
+      "ED Attendances PY": null
+    },
+    {
+      "month_key": 202511,
+      "ED Attendances": 2747,
+      "ED Attendances PY": 2847
+    },
+    {
+      "month_key": 202512,
+      "ED Attendances": 3348,
+      "ED Attendances PY": 3297
+    },
+    {
+      "month_key": 202601,
+      "ED Attendances": 3249,
+      "ED Attendances PY": 3282
+    },
+    {
+      "month_key": 202602,
+      "ED Attendances": 2973,
+      "ED Attendances PY": 2887
+    },
+    {
+      "month_key": 202603,
+      "ED Attendances": 2955,
+      "ED Attendances PY": 2904
+    }
+  ]
+}

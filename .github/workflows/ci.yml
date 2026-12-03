@@ -1,0 +1,93 @@
+# Continuous Integration - runs on every pull request and push.
+# Builds the pipeline from scratch, runs the full automated test pack and publishes evidence.
+name: CI - build & test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  build-test:
+    name: ETL + DW + Power BI tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint (ruff)
+        run: ruff check src tests tools deploy powerbi --select E,F,W --ignore E501,E741
+
+      - name: Build - generate source, run ETL, build PBIP
+        run: make build
+
+      - name: PBIP artefacts committed match the generator
+        run: |
+          git diff --exit-code -- powerbi/WexmoorInsight.SemanticModel powerbi/WexmoorInsight.Report \
+            || (echo "::error::model.bim/report.json are out of date - run 'make build' and commit" && exit 1)
+
+      - name: Smoke pack
+        run: pytest -m smoke --junitxml=reports/junit-smoke.xml
+
+      - name: Full regression + SIT + E2E pack
+        run: pytest -m "not faults" --junitxml=reports/junit.xml
+
+      - name: Fault injection (test the tests)
+        run: pytest -m faults --junitxml=reports/junit-faults.xml
+
+      - name: Build test evidence
+        if: always()
+        env:
+          TEST_ENVIRONMENT: "GitHub Actions CI (ubuntu, DuckDB, PBIP static)"
+        run: |
+          python tools/build_evidence_report.py --junit reports/junit.xml --junit reports/junit-faults.xml
+          cat reports/test_evidence.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish test results
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: "reports/junit*.xml"
+          include_passed: true
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-evidence-${{ github.run_number }}
+          path: |
+            reports/
+            powerbi/data/etl_control.csv
+            powerbi/data/dq_rule_summary.csv
+          retention-days: 90
+
+  bpa:
+    name: Best Practice Analyzer (Tabular Editor 2)
+    runs-on: windows-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Tabular Editor 2 (portable)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/TabularEditor/TabularEditor/releases/latest/download/TabularEditor.Portable.zip" -OutFile te2.zip
+          Expand-Archive te2.zip -DestinationPath te2
+      - name: Run BPA (fails on severity 3 violations)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "te2/TabularEditor.exe" -ArgumentList '"powerbi/WexmoorInsight.SemanticModel/model.bim" -A "tools/bpa_rules.json" -G' -NoNewWindow -Wait -PassThru
+          exit $p.ExitCode

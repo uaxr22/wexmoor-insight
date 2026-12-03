@@ -1,0 +1,65 @@
+{
+  "id": "DAX-003",
+  "rows": [
+    {
+      "month_key": 202504,
+      "ED Attendances": 2784,
+      "ED % Within 4 Hours": 0.78125
+    },
+    {
+      "month_key": 202505,
+      "ED Attendances": 2969,
+      "ED % Within 4 Hours": 0.789491411249579
+    },
+    {
+      "month_key": 202506,
+      "ED Attendances": 2780,
+      "ED % Within 4 Hours": 0.7798561151079136
+    },
+    {
+      "month_key": 202507,
+      "ED Attendances": 2814,
+      "ED % Within 4 Hours": 0.7885572139303483
+    },
+    {
+      "month_key": 202508,
+      "ED Attendances": 2866,
+      "ED % Within 4 Hours": 0.7808792742498255
+    },
+    {
+      "month_key": 202509,
+      "ED Attendances": 2844,
+      "ED % Within 4 Hours": 0.7925457102672293
+    },
+    {
+      "month_key": 202510,
+      "ED Attendances": 2898,
+      "ED % Within 4 Hours": 0.7819185645272602
+    },
+    {
+      "month_key": 202511,
+      "ED Attendances": 2747,
+      "ED % Within 4 Hours": 0.7775755369493993
+    },
+    {
+      "month_key": 202512,
+      "ED Attendances": 3348,
+      "ED % Within 4 Hours": 0.7108721624850657
+    },
+    {
+      "month_key": 202601,
+      "ED Attendances": 3249,
+      "ED % Within 4 Hours": 0.6968297937827024
+    },
+    {
+      "month_key": 202602,
+      "ED Attendances": 2973,
+      "ED % Within 4 Hours": 0.6922300706357215
+    },
+    {
+      "month_key": 202603,
+      "ED Attendances": 2955,
+      "ED % Within 4 Hours": 0.7776649746192893
+    }
+  ]
+}

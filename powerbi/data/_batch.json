@@ -1,0 +1,38 @@
+{
+  "batch_id": "B20261203191441",
+  "fault": null,
+  "control": [
+    {
+      "source_table": "eds_attendances",
+      "source_rows": 70561,
+      "duplicates_removed": 120,
+      "rejected_rows": 80,
+      "loaded_rows": 70361,
+      "status": "RECONCILED"
+    },
+    {
+      "source_table": "pas_admissions",
+      "source_rows": 30566,
+      "duplicates_removed": 15,
+      "rejected_rows": 35,
+      "loaded_rows": 30516,
+      "status": "RECONCILED"
+    },
+    {
+      "source_table": "pas_patients",
+      "source_rows": 6915,
+      "duplicates_removed": 15,
+      "rejected_rows": 22,
+      "loaded_rows": 6878,
+      "status": "RECONCILED"
+    },
+    {
+      "source_table": "pas_referrals",
+      "source_rows": 24612,
+      "duplicates_removed": 20,
+      "rejected_rows": 50,
+      "loaded_rows": 24542,
+      "status": "RECONCILED"
+    }
+  ]
+}

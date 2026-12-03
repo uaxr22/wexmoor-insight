@@ -1,0 +1,189 @@
+{
+  "id": "DAX-004",
+  "rows": [
+    {
+      "month_key": 202301,
+      "RTT Waiting List": 0
+    },
+    {
+      "month_key": 202302,
+      "RTT Waiting List": 0
+    },
+    {
+      "month_key": 202303,
+      "RTT Waiting List": 0
+    },
+    {
+      "month_key": 202304,
+      "RTT Waiting List": 0
+    },
+    {
+      "month_key": 202305,
+      "RTT Waiting List": 0
+    },
+    {
+      "month_key": 202306,
+      "RTT Waiting List": 605
+    },
+    {
+      "month_key": 202307,
+      "RTT Waiting List": 1023
+    },
+    {
+      "month_key": 202308,
+      "RTT Waiting List": 1390
+    },
+    {
+      "month_key": 202309,
+      "RTT Waiting List": 1575
+    },
+    {
+      "month_key": 202310,
+      "RTT Waiting List": 1682
+    },
+    {
+      "month_key": 202311,
+      "RTT Waiting List": 1784
+    },
+    {
+      "month_key": 202312,
+      "RTT Waiting List": 1803
+    },
+    {
+      "month_key": 202401,
+      "RTT Waiting List": 1884
+    },
+    {
+      "month_key": 202402,
+      "RTT Waiting List": 1932
+    },
+    {
+      "month_key": 202403,
+      "RTT Waiting List": 1958
+    },
+    {
+      "month_key": 202404,
+      "RTT Waiting List": 2008
+    },
+    {
+      "month_key": 202405,
+      "RTT Waiting List": 2006
+    },
+    {
+      "month_key": 202406,
+      "RTT Waiting List": 1987
+    },
+    {
+      "month_key": 202407,
+      "RTT Waiting List": 2011
+    },
+    {
+      "month_key": 202408,
+      "RTT Waiting List": 2035
+    },
+    {
+      "month_key": 202409,
+      "RTT Waiting List": 2081
+    },
+    {
+      "month_key": 202410,
+      "RTT Waiting List": 2131
+    },
+    {
+      "month_key": 202411,
+      "RTT Waiting List": 2141
+    },
+    {
+      "month_key": 202412,
+      "RTT Waiting List": 2162
+    },
+    {
+      "month_key": 202501,
+      "RTT Waiting List": 2160
+    },
+    {
+      "month_key": 202502,
+      "RTT Waiting List": 2177
+    },
+    {
+      "month_key": 202503,
+      "RTT Waiting List": 2092
+    },
+    {
+      "month_key": 202504,
+      "RTT Waiting List": 2090
+    },
+    {
+      "month_key": 202505,
+      "RTT Waiting List": 2062
+    },
+    {
+      "month_key": 202506,
+      "RTT Waiting List": 2014
+    },
+    {
+      "month_key": 202507,
+      "RTT Waiting List": 2021
+    },
+    {
+      "month_key": 202508,
+      "RTT Waiting List": 1995
+    },
+    {
+      "month_key": 202509,
+      "RTT Waiting List": 1993
+    },
+    {
+      "month_key": 202510,
+      "RTT Waiting List": 2027
+    },
+    {
+      "month_key": 202511,
+      "RTT Waiting List": 1998
+    },
+    {
+      "month_key": 202512,
+      "RTT Waiting List": 2063
+    },
+    {
+      "month_key": 202601,
+      "RTT Waiting List": 2033
+    },
+    {
+      "month_key": 202602,
+      "RTT Waiting List": 2076
+    },
+    {
+      "month_key": 202603,
+      "RTT Waiting List": 2086
+    },
+    {
+      "month_key": 202604,
+      "RTT Waiting List": 2106
+    },
+    {
+      "month_key": 202605,
+      "RTT Waiting List": 2081
+    },
+    {
+      "month_key": 202606,
+      "RTT Waiting List": 2076
+    },
+    {
+      "month_key": 202607,
+      "RTT Waiting List": 2082
+    },
+    {
+      "month_key": 202608,
+      "RTT Waiting List": 2030
+    },
+    {
+      "month_key": 202609,
+      "RTT Waiting List": 2040
+    },
+    {
+      "month_key": 202610,
+      "RTT Waiting List": 2046
+    }
+  ]
+}

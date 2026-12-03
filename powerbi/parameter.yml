@@ -1,0 +1,21 @@
+# fabric-cicd parameterisation (applied at deploy time - the repo always holds the DEV/CSV version)
+# https://microsoft.github.io/fabric-cicd/latest/how_to/parameterization/
+find_replace:
+    # 1. Swap the warehouse source from local CSV exports to Azure SQL in service environments.
+    #    Regex: the text captured in group 1 is replaced. Quotes are JSON-escaped inside model.bim.
+    - find_value: '(Source = Table\.PromoteHeaders\(Csv\.Document\(File\.Contents\(DataFolder & tableName & \\"\.csv\\"\).*?\[PromoteAllScalars = true\]\))'
+      replace_value:
+          DEV:  'Source = Sql.Database(SqlServer, SqlDatabase){[Schema = \"dw\", Item = tableName]}[Data]'
+          TEST: 'Source = Sql.Database(SqlServer, SqlDatabase){[Schema = \"dw\", Item = tableName]}[Data]'
+          PROD: 'Source = Sql.Database(SqlServer, SqlDatabase){[Schema = \"dw\", Item = tableName]}[Data]'
+      is_regex: "true"
+      item_type: "SemanticModel"
+      file_path: "WexmoorInsight.SemanticModel/model.bim"
+
+    # 2. Point each environment at its own warehouse.
+    - find_value: "wexmoor-dw-dev.database.windows.net"
+      replace_value:
+          DEV:  "wexmoor-dw-dev.database.windows.net"
+          TEST: "wexmoor-dw-test.database.windows.net"
+          PROD: "wexmoor-dw-prod.database.windows.net"
+      item_type: "SemanticModel"

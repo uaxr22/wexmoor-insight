@@ -1,0 +1,9 @@
+// DAX-009  Time intelligence: ED attendances vs same period last year, FY 2025/26 (TC-KPI-008)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_date[month_key],
+    TREATAS ( { "2025/26" }, dim_date[financial_year] ),
+    "ED Attendances", [ED Attendances],
+    "ED Attendances PY", [ED Attendances PY]
+)
+ORDER BY dim_date[month_key]

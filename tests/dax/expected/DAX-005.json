@@ -1,0 +1,70 @@
+{
+  "id": "DAX-005",
+  "rows": [
+    {
+      "specialty_code": "100",
+      "RTT Waiting List": 153,
+      "RTT 52+ Week Waiters": 4
+    },
+    {
+      "specialty_code": "101",
+      "RTT Waiting List": 152,
+      "RTT 52+ Week Waiters": 4
+    },
+    {
+      "specialty_code": "110",
+      "RTT Waiting List": 214,
+      "RTT 52+ Week Waiters": 14
+    },
+    {
+      "specialty_code": "120",
+      "RTT Waiting List": 180,
+      "RTT 52+ Week Waiters": 5
+    },
+    {
+      "specialty_code": "130",
+      "RTT Waiting List": 229,
+      "RTT 52+ Week Waiters": 10
+    },
+    {
+      "specialty_code": "300",
+      "RTT Waiting List": 163,
+      "RTT 52+ Week Waiters": 3
+    },
+    {
+      "specialty_code": "301",
+      "RTT Waiting List": 149,
+      "RTT 52+ Week Waiters": 3
+    },
+    {
+      "specialty_code": "320",
+      "RTT Waiting List": 172,
+      "RTT 52+ Week Waiters": 5
+    },
+    {
+      "specialty_code": "330",
+      "RTT Waiting List": 156,
+      "RTT 52+ Week Waiters": 1
+    },
+    {
+      "specialty_code": "340",
+      "RTT Waiting List": 158,
+      "RTT 52+ Week Waiters": 5
+    },
+    {
+      "specialty_code": "400",
+      "RTT Waiting List": 163,
+      "RTT 52+ Week Waiters": 2
+    },
+    {
+      "specialty_code": "502",
+      "RTT Waiting List": 155,
+      "RTT 52+ Week Waiters": 5
+    },
+    {
+      "specialty_code": "UNK",
+      "RTT Waiting List": 2,
+      "RTT 52+ Week Waiters": 0
+    }
+  ]
+}

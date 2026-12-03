@@ -1,0 +1,8 @@
+// DAX-005  RTT waiting list and 52+ week waiters by specialty incl. Unknown member (TC-KPI-005)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_specialty[specialty_code],
+    "RTT Waiting List", [RTT Waiting List],
+    "RTT 52+ Week Waiters", [RTT 52+ Week Waiters]
+)
+ORDER BY dim_specialty[specialty_code]

@@ -1,0 +1,102 @@
+# Azure DevOps equivalent of .github/workflows (many NHS organisations standardise on ADO).
+# Environments 'wexmoor-test' and 'wexmoor-prod' carry Approvals & Checks (Test Lead / sign-off).
+trigger:
+  branches: { include: [main] }
+pr:
+  branches: { include: ["*"] }
+
+variables:
+  - group: wexmoor-powerbi-secrets   # AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, workspace ids
+  - name: pythonVersion
+    value: "3.12"
+
+stages:
+  - stage: Build_Test
+    jobs:
+      - job: test
+        pool: { vmImage: ubuntu-latest }
+        steps:
+          - task: UsePythonVersion@0
+            inputs: { versionSpec: $(pythonVersion) }
+          - script: pip install -r requirements.txt
+            displayName: Install
+          - script: make build
+            displayName: Generate source, ETL, build PBIP
+          - script: pytest -m "not faults" --junitxml=reports/junit.xml
+            displayName: Regression + SIT + E2E
+          - script: pytest -m faults --junitxml=reports/junit-faults.xml
+            displayName: Fault injection
+          - script: python tools/build_evidence_report.py --junit reports/junit.xml --junit reports/junit-faults.xml
+            displayName: Evidence
+            condition: always()
+          - task: PublishTestResults@2
+            condition: always()
+            inputs: { testResultsFormat: JUnit, testResultsFiles: "reports/junit*.xml", testRunTitle: "Wexmoor Insight - CI" }
+          - publish: reports
+            artifact: evidence-ci
+            condition: always()
+      - job: bpa
+        pool: { vmImage: windows-latest }
+        steps:
+          - powershell: |
+              Invoke-WebRequest -Uri "https://github.com/TabularEditor/TabularEditor/releases/latest/download/TabularEditor.Portable.zip" -OutFile te2.zip
+              Expand-Archive te2.zip -DestinationPath te2
+              $p = Start-Process -FilePath "te2/TabularEditor.exe" -ArgumentList '"powerbi/WexmoorInsight.SemanticModel/model.bim" -A "tools/bpa_rules.json" -V' -NoNewWindow -Wait -PassThru
+              exit $p.ExitCode
+            displayName: Best Practice Analyzer
+
+  - stage: Deploy_TEST
+    dependsOn: Build_Test
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: test
+        environment: wexmoor-test
+        pool: { vmImage: ubuntu-latest }
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: UsePythonVersion@0
+                  inputs: { versionSpec: $(pythonVersion) }
+                - script: pip install -r requirements.txt
+                - script: python deploy/deploy.py --environment TEST --workspace-id $(PBI_WORKSPACE_TEST) --refresh
+                  name: deploy
+                  env: { AZURE_CLIENT_SECRET: $(AZURE_CLIENT_SECRET) }
+                - script: python tools/run_dax_tests.py --junit reports/dax-junit.xml
+                  displayName: DAX regression pack (service)
+                  env:
+                    PBI_TENANT_ID: $(AZURE_TENANT_ID)
+                    PBI_CLIENT_ID: $(AZURE_CLIENT_ID)
+                    PBI_CLIENT_SECRET: $(AZURE_CLIENT_SECRET)
+                    PBI_WORKSPACE_ID: $(PBI_WORKSPACE_TEST)
+                    PBI_DATASET_ID: $(deploy.PBI_DATASET_ID)
+                - task: PublishTestResults@2
+                  condition: always()
+                  inputs: { testResultsFormat: JUnit, testResultsFiles: "reports/dax-junit.xml", testRunTitle: "Wexmoor Insight - DAX (TEST)" }
+
+  - stage: Deploy_PROD
+    dependsOn: Deploy_TEST
+    jobs:
+      - deployment: prod
+        environment: wexmoor-prod      # approval = formal sign-off against the test certificate
+        pool: { vmImage: ubuntu-latest }
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: UsePythonVersion@0
+                  inputs: { versionSpec: $(pythonVersion) }
+                - script: pip install -r requirements.txt
+                - script: python deploy/deploy.py --environment PROD --workspace-id $(PBI_WORKSPACE_PROD) --refresh
+                  name: deploy
+                  env: { AZURE_CLIENT_SECRET: $(AZURE_CLIENT_SECRET) }
+                - script: python tools/run_dax_tests.py --smoke
+                  displayName: Production smoke
+                  env:
+                    PBI_TENANT_ID: $(AZURE_TENANT_ID)
+                    PBI_CLIENT_ID: $(AZURE_CLIENT_ID)
+                    PBI_CLIENT_SECRET: $(AZURE_CLIENT_SECRET)
+                    PBI_WORKSPACE_ID: $(PBI_WORKSPACE_PROD)
+                    PBI_DATASET_ID: $(deploy.PBI_DATASET_ID)

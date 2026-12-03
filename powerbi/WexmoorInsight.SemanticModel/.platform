@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "WexmoorInsight"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ec4dd82b-4b03-51cd-ad13-63aa3439656d"
+  }
+}
